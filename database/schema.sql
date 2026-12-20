@@ -50,3 +50,6 @@ INSERT INTO transactions (user_id,date,product,qty,amount) VALUES
  (3,CURDATE()-INTERVAL 5 DAY,'Kopi Tubruk Lampung',3,45000),
  (4,CURDATE()-INTERVAL 2 DAY,'Matcha Latte',2,52000),
  (4,CURDATE()-INTERVAL 9 DAY,'Kopi Susu Batin',1,22000);
+
+-- Penyimpanan sesi login (dibutuhkan saat deploy serverless di Vercel)
+CREATE TABLE IF NOT EXISTS sessions (id VARCHAR(128) PRIMARY KEY, data TEXT NOT NULL, ts INT NOT NULL) ENGINE=InnoDB;
