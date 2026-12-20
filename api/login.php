@@ -1,4 +1,4 @@
-<?php require 'inc.php'; csrf_check(); $err='';
+<?php require __DIR__ . '/inc.php'; csrf_check(); $err='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
   if(($_SESSION['try']??0)>=5&&time()<($_SESSION['lock']??0)) $err='Terlalu banyak percobaan. Coba lagi 1 menit.';   // NFR keamanan
   else{

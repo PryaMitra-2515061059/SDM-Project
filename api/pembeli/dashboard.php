@@ -1,4 +1,4 @@
-<?php require '../inc.php'; need('pembeli');
+<?php require __DIR__ . '/../inc.php'; need('pembeli');
 $me=q('SELECT name,phone,email,joined FROM users WHERE id=?',[user()['id']])->fetch();   // hanya data milik sendiri
 $h=q('SELECT date,product,qty,amount FROM transactions WHERE user_id=? ORDER BY date DESC',[user()['id']])->fetchAll();
 head('Dashboard Pembeli');?>

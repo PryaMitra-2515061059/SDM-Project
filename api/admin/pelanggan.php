@@ -1,4 +1,4 @@
-<?php require '../inc.php'; need('admin'); csrf_check();
+<?php require __DIR__ . '/../inc.php'; need('admin'); csrf_check();
 $a=$_POST['aksi']??'';
 if($a==='simpan'){
   $id=(int)$_POST['id'];$n=trim($_POST['name']);$p=trim($_POST['phone']);$em=trim($_POST['email'])?:null;$no=trim($_POST['note']);

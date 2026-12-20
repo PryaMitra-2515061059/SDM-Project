@@ -1,4 +1,4 @@
-<?php require '../inc.php'; need('admin'); csrf_check();
+<?php require __DIR__ . '/../inc.php'; need('admin'); csrf_check();
 if(($_POST['aksi']??'')==='hapus'){q('DELETE FROM transactions WHERE id=?',[(int)$_POST['id']]);logact('hapus_transaksi',$_POST['id']);flash('Transaksi dihapus.');header('Location: riwayat.php');exit;}
 $s=trim($_GET['q']??'');$per=$_GET['p']??'all';$prod=$_GET['produk']??'';[$f,$t]=period($per);
 $w=['1=1'];$pr=[];

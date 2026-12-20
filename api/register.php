@@ -1,4 +1,4 @@
-<?php require 'inc.php'; csrf_check(); $err='';
+<?php require __DIR__ . '/inc.php'; csrf_check(); $err='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
   $n=trim($_POST['name']);$p=trim($_POST['phone']);$em=trim($_POST['email']);$pw=$_POST['password'];
   if($n===''||!preg_match('/^[0-9+]{8,20}$/',$p)||!filter_var($em,FILTER_VALIDATE_EMAIL))$err='Nama, nomor WhatsApp, atau email tidak valid.';

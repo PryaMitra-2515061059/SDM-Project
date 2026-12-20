@@ -1,4 +1,4 @@
-<?php require '../inc.php'; need('admin');
+<?php require __DIR__ . '/../inc.php'; need('admin');
 $per=$_GET['p']??'all';[$f,$t]=period($per);$w=$f?'WHERE t.date BETWEEN ? AND ?':'';$pr=$f?[$f,$t]:[];
 // Seluruh agregasi dikerjakan di SQL (COUNT, SUM, GROUP BY)
 $s=q("SELECT COUNT(*) n,COALESCE(SUM(t.amount),0) total,COUNT(DISTINCT t.user_id) aktif FROM transactions t $w",$pr)->fetch();

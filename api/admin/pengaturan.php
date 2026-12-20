@@ -1,4 +1,4 @@
-<?php require '../inc.php'; need('admin'); csrf_check();
+<?php require __DIR__ . '/../inc.php'; need('admin'); csrf_check();
 if($_SERVER['REQUEST_METHOD']==='POST'){
   $u=q('SELECT password_hash FROM users WHERE id=?',[user()['id']])->fetch();$n=$_POST['new'];
   if(!password_verify($_POST['old'],$u['password_hash']))flash('Password saat ini salah.');

@@ -1,0 +1,9 @@
+PENTING SETELAH DEPLOY:
+
+1. Pastikan Root Directory Vercel menunjuk ke folder repository yang berisi vercel.json (bukan folder induk yang membungkus project).
+2. Pastikan deployment menggunakan konfigurasi terbaru dari branch yang benar.
+3. Atur DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS di Vercel Project Settings > Environment Variables.
+4. Database MySQL harus dapat diakses dari internet/Vercel dan schema.sql sudah diimpor.
+5. Buka /api/ping.php untuk tes runtime PHP. Hapus api/ping.php setelah tes berhasil.
+
+Jika domain masih mengunduh PHP, cek Deployment > Build Logs apakah vercel-php runtime benar-benar terpasang dan pastikan Root Directory benar.
