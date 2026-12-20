@@ -2,7 +2,9 @@
 // inc.php — konfigurasi (dari environment variable), koneksi PDO, sesi di database, helper & layout
 define('DB_HOST',getenv('DB_HOST')?:'127.0.0.1'); define('DB_PORT',getenv('DB_PORT')?:'3306');
 define('DB_NAME',getenv('DB_NAME')?:'kopi_batin'); define('DB_USER',getenv('DB_USER')?:'root');
-define('DB_PASS',getenv('DB_PASS')?:''); define('BASE',getenv('APP_BASE')!==false?getenv('APP_BASE'):'/kopi-batin');
+define('DB_PASS',getenv('DB_PASS')?:'');
+// Di Vercel aplikasi berjalan di root domain. APP_BASE hanya diisi jika memang memakai subfolder.
+$baseEnv=getenv('APP_BASE'); define('BASE',$baseEnv!==false?rtrim($baseEnv,'/'):'');
 date_default_timezone_set('Asia/Jakarta');
 $opt=[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false];
 if(getenv('DB_SSL_CA'))$opt[PDO::MYSQL_ATTR_SSL_CA]=__DIR__.'/'.getenv('DB_SSL_CA');   // bila penyedia MySQL mewajibkan SSL
@@ -17,7 +19,9 @@ class DbSession implements SessionHandlerInterface{   // serverless: sesi file t
   function destroy($id):bool{$this->p->prepare('DELETE FROM sessions WHERE id=?')->execute([$id]);return true;}
   function gc($m):int|false{$this->p->prepare('DELETE FROM sessions WHERE ts<?')->execute([time()-7200]);return 1;}
 }
-session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>BASE!=='/kopi-batin']);
+// Cookie sesi harus secure pada deployment HTTPS, termasuk saat berjalan di Vercel.
+$isHttps=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||($_SERVER['HTTP_X_FORWARDED_PROTO']??'')==='https';
+session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>$isHttps]);
 session_set_save_handler(new DbSession($pdo),true);
 session_start();
 
