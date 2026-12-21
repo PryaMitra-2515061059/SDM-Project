@@ -20,8 +20,8 @@ const SettingsPage = lazy(pageLoaders.Settings);
 
 function FullScreenLoader() {
   return (
-    <div className="min-h-screen bg-poci-cream flex items-center justify-center">
-      <div className="w-9 h-9 border-4 border-poci-orange border-t-poci-brown rounded-full animate-spin" />
+    <div className="min-h-screen bg-kopibatin-cream flex items-center justify-center">
+      <div className="w-9 h-9 border-4 border-kopibatin-orange border-t-kopibatin-brown rounded-full animate-spin" />
     </div>
   );
 }
@@ -31,10 +31,10 @@ function ProtectedRoute({ allowedRoles, children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-poci-cream flex items-center justify-center">
+      <div className="min-h-screen bg-kopibatin-cream flex items-center justify-center">
         <div className="text-center space-y-2">
-          <div className="w-10 h-10 border-4 border-poci-orange border-t-poci-brown rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-bold text-poci-brown">Memuat sesi KopiBatin POS...</p>
+          <div className="w-10 h-10 border-4 border-kopibatin-orange border-t-kopibatin-brown rounded-full animate-spin mx-auto" />
+          <p className="text-xs font-bold text-kopibatin-brown">Memuat sesi KopiBatin POS...</p>
         </div>
       </div>
     );

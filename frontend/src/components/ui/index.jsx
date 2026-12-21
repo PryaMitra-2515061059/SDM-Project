@@ -3,21 +3,21 @@ import { X, AlertTriangle, Inbox, RefreshCw } from 'lucide-react';
 
 export function StatusBadge({ variant = 'neutral', children, dot = false }) {
   const styles = {
-    success: 'bg-poci-green-soft text-poci-green border-poci-green/20',
+    success: 'bg-kopibatin-green-soft text-kopibatin-green border-kopibatin-green/20',
     warning: 'bg-amber-50 text-amber-700 border-amber-200',
-    danger: 'bg-poci-red-soft text-poci-red border-poci-red/20',
-    orange: 'bg-poci-orange-soft text-poci-orange-dark border-poci-orange/25',
-    brown: 'bg-poci-brown/10 text-poci-brown border-poci-brown/20',
+    danger: 'bg-kopibatin-red-soft text-kopibatin-red border-kopibatin-red/20',
+    orange: 'bg-kopibatin-orange-soft text-kopibatin-orange-dark border-kopibatin-orange/25',
+    brown: 'bg-kopibatin-brown/10 text-kopibatin-brown border-kopibatin-brown/20',
     info: 'bg-sky-50 text-sky-700 border-sky-200',
     neutral: 'bg-stone-100 text-stone-600 border-stone-200',
   };
 
   const dotColors = {
-    success: 'bg-poci-green',
+    success: 'bg-kopibatin-green',
     warning: 'bg-amber-500',
-    danger: 'bg-poci-red',
-    orange: 'bg-poci-orange',
-    brown: 'bg-poci-brown',
+    danger: 'bg-kopibatin-red',
+    orange: 'bg-kopibatin-orange',
+    brown: 'bg-kopibatin-brown',
     info: 'bg-sky-500',
     neutral: 'bg-stone-400',
   };
@@ -36,10 +36,10 @@ export function StatusBadge({ variant = 'neutral', children, dot = false }) {
 
 export function StatCard({ title, value, subtitle, icon: Icon, tone = 'orange' }) {
   const tones = {
-    orange: 'bg-amber-100/80 text-poci-orange-dark',
-    green: 'bg-poci-green-soft text-poci-green',
-    brown: 'bg-poci-brown/10 text-poci-brown',
-    red: 'bg-poci-red-soft text-poci-red',
+    orange: 'bg-amber-100/80 text-kopibatin-orange-dark',
+    green: 'bg-kopibatin-green-soft text-kopibatin-green',
+    brown: 'bg-kopibatin-brown/10 text-kopibatin-brown',
+    red: 'bg-kopibatin-red-soft text-kopibatin-red',
     pink: 'bg-rose-100/70 text-rose-600',
   };
 
@@ -133,7 +133,7 @@ export function ConfirmDialog({
       <div className="flex items-start gap-3.5">
         <div
           className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-            danger ? 'bg-poci-red-soft text-poci-red' : 'bg-poci-orange-soft text-poci-orange-dark'
+            danger ? 'bg-kopibatin-red-soft text-kopibatin-red' : 'bg-kopibatin-orange-soft text-kopibatin-orange-dark'
           }`}
         >
           <AlertTriangle className="w-5 h-5" />
@@ -154,7 +154,7 @@ export function ConfirmDialog({
           onClick={onConfirm}
           disabled={loading}
           className={`px-4 py-2 rounded-xl text-sm font-semibold text-white shadow-sm transition disabled:opacity-60 ${
-            danger ? 'bg-poci-red hover:bg-red-600' : 'bg-poci-brown hover:bg-poci-brown-dark'
+            danger ? 'bg-kopibatin-red hover:bg-red-600' : 'bg-kopibatin-brown hover:bg-kopibatin-brown-dark'
           }`}
         >
           {loading ? 'Memproses...' : confirmText}
@@ -172,7 +172,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center text-center py-12 px-4">
-      <div className="w-14 h-14 rounded-2xl bg-poci-cream flex items-center justify-center text-poci-brown/60 mb-3">
+      <div className="w-14 h-14 rounded-2xl bg-kopibatin-cream flex items-center justify-center text-kopibatin-brown/60 mb-3">
         <Icon className="w-7 h-7" />
       </div>
       <h4 className="text-sm font-bold text-stone-700">{title}</h4>
@@ -184,8 +184,8 @@ export function EmptyState({
 
 export function ErrorState({ message, onRetry }) {
   return (
-    <div className="bg-white rounded-2xl border border-poci-red/25 p-8 text-center shadow-card">
-      <div className="w-12 h-12 rounded-2xl bg-poci-red-soft text-poci-red flex items-center justify-center mx-auto mb-3">
+    <div className="bg-white rounded-2xl border border-kopibatin-red/25 p-8 text-center shadow-card">
+      <div className="w-12 h-12 rounded-2xl bg-kopibatin-red-soft text-kopibatin-red flex items-center justify-center mx-auto mb-3">
         <AlertTriangle className="w-6 h-6" />
       </div>
       <h4 className="text-base font-bold text-stone-800">Gagal Memuat Data</h4>
@@ -194,7 +194,7 @@ export function ErrorState({ message, onRetry }) {
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-poci-brown text-white text-xs font-semibold hover:bg-poci-brown-dark transition"
+          className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-kopibatin-brown text-white text-xs font-semibold hover:bg-kopibatin-brown-dark transition"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           Coba Lagi
@@ -245,7 +245,7 @@ export function Pagination({ page, totalPages, onPageChange }) {
                 onClick={() => onPageChange(p)}
                 className={`w-8 h-8 rounded-lg font-bold transition ${
                   p === page
-                    ? 'bg-poci-brown text-white shadow-sm'
+                    ? 'bg-kopibatin-brown text-white shadow-sm'
                     : 'text-stone-600 hover:bg-stone-100'
                 }`}
               >

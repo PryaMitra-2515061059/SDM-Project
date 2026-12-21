@@ -92,7 +92,7 @@ export default function ReportsPage() {
       title: 'Penjualan',
       desc: 'Total penjualan harian, jumlah transaksi, metode pembayaran & kasir',
       icon: TrendingUp,
-      tone: 'bg-emerald-50 text-poci-green',
+      tone: 'bg-emerald-50 text-kopibatin-green',
       hidden: isStockOnly,
     },
     {
@@ -100,7 +100,7 @@ export default function ReportsPage() {
       title: 'Produk',
       desc: 'Produk paling banyak terjual, kuantitas cup, pendapatan per produk',
       icon: CupSoda,
-      tone: 'bg-amber-50 text-poci-orange-dark',
+      tone: 'bg-amber-50 text-kopibatin-orange-dark',
       hidden: isStockOnly,
     },
     {
@@ -116,7 +116,7 @@ export default function ReportsPage() {
       title: 'Persediaan',
       desc: 'Stok bahan baku saat ini, bahan hampir habis, riwayat stok masuk/keluar',
       icon: Boxes,
-      tone: 'bg-poci-cream text-poci-brown',
+      tone: 'bg-kopibatin-cream text-kopibatin-brown',
       hidden: false,
     },
   ].filter((c) => !c.hidden);
@@ -138,7 +138,7 @@ export default function ReportsPage() {
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50/70">
-              <Calendar className="w-3.5 h-3.5 text-poci-brown" />
+              <Calendar className="w-3.5 h-3.5 text-kopibatin-brown" />
               <input
                 type="date"
                 value={startDate}
@@ -157,7 +157,7 @@ export default function ReportsPage() {
             <button
               type="button"
               onClick={handleExportExcel}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 hover:bg-poci-brown text-white font-extrabold shadow-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 hover:bg-kopibatin-brown text-white font-extrabold shadow-sm transition"
             >
               <Download className="w-3.5 h-3.5" />
               Export Excel
@@ -168,7 +168,7 @@ export default function ReportsPage() {
               onClick={handleExportPdf}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-800 font-extrabold transition"
             >
-              <FileText className="w-3.5 h-3.5 text-poci-red" />
+              <FileText className="w-3.5 h-3.5 text-kopibatin-red" />
               PDF
             </button>
           </div>
@@ -195,7 +195,7 @@ export default function ReportsPage() {
                 onClick={() => setActiveTab(card.id)}
                 className={`text-left p-4 rounded-2xl border transition-all ${
                   active
-                    ? 'border-poci-orange bg-poci-orange-soft/35 ring-2 ring-poci-orange/25 shadow-sm'
+                    ? 'border-kopibatin-orange bg-kopibatin-orange-soft/35 ring-2 ring-kopibatin-orange/25 shadow-sm'
                     : 'border-stone-200/80 bg-white hover:bg-stone-50/70'
                 }`}
               >
@@ -230,7 +230,7 @@ export default function ReportsPage() {
             <div className="p-4 rounded-2xl border border-stone-100 bg-stone-50/50">
               <div className="flex items-center justify-between text-xs text-stone-500 font-semibold">
                 <span>Total Pendapatan</span>
-                <TrendingUp className="w-3.5 h-3.5 text-poci-green" />
+                <TrendingUp className="w-3.5 h-3.5 text-kopibatin-green" />
               </div>
               <p className="text-2xl font-extrabold text-stone-900 mt-2">
                 {formatRupiah(summary.totalRevenue || 0)}
@@ -242,7 +242,7 @@ export default function ReportsPage() {
                 <div className="p-4 rounded-2xl border border-stone-100 bg-stone-50/50">
                   <div className="flex items-center justify-between text-xs text-stone-500 font-semibold">
                     <span>Estimasi HPP</span>
-                    <DollarSign className="w-3.5 h-3.5 text-poci-orange" />
+                    <DollarSign className="w-3.5 h-3.5 text-kopibatin-orange" />
                   </div>
                   <p className="text-2xl font-extrabold text-stone-900 mt-2">
                     {formatRupiah(summary.estimatedCogs || 0)}
@@ -252,9 +252,9 @@ export default function ReportsPage() {
                 <div className="p-4 rounded-2xl border border-stone-100 bg-stone-50/50">
                   <div className="flex items-center justify-between text-xs text-stone-500 font-semibold">
                     <span>Estimasi Laba Kotor ({summary.profitMargin || 0}%)</span>
-                    <TrendingUp className="w-3.5 h-3.5 text-poci-brown" />
+                    <TrendingUp className="w-3.5 h-3.5 text-kopibatin-brown" />
                   </div>
-                  <p className="text-2xl font-extrabold text-poci-green mt-2">
+                  <p className="text-2xl font-extrabold text-kopibatin-green mt-2">
                     {formatRupiah(summary.estimatedGrossProfit || 0)}
                   </p>
                 </div>
@@ -277,7 +277,7 @@ export default function ReportsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari data di tabel..."
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-poci-orange"
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-kopibatin-orange"
             />
           </div>
         </div>
@@ -288,13 +288,13 @@ export default function ReportsPage() {
               {(reportData?.salesReport?.byPaymentMethod || []).map((pm) => (
                 <div
                   key={pm.method}
-                  className="p-4 rounded-2xl bg-poci-cream/40 border border-stone-200/60 flex items-center justify-between"
+                  className="p-4 rounded-2xl bg-kopibatin-cream/40 border border-stone-200/60 flex items-center justify-between"
                 >
                   <div>
                     <p className="text-xs font-bold text-stone-600">Metode {pm.label}</p>
                     <p className="text-[11px] text-stone-400">{pm.count} transaksi berhasil</p>
                   </div>
-                  <span className="text-base font-extrabold text-poci-brown">
+                  <span className="text-base font-extrabold text-kopibatin-brown">
                     {formatRupiah(pm.revenue)}
                   </span>
                 </div>
@@ -320,7 +320,7 @@ export default function ReportsPage() {
                         searchQuery ? r.date.includes(searchQuery) : true
                       )
                       .map((row) => (
-                        <tr key={row.date} className="hover:bg-poci-cream/35">
+                        <tr key={row.date} className="hover:bg-kopibatin-cream/35">
                           <td className="py-3.5 pr-3 font-bold text-stone-800">
                             {formatDate(row.date)}
                           </td>
@@ -362,8 +362,8 @@ export default function ReportsPage() {
                         : true
                     )
                     .map((p, idx) => (
-                      <tr key={p.productId} className="hover:bg-poci-cream/35">
-                        <td className="py-3.5 pr-3 font-extrabold text-poci-orange-dark">
+                      <tr key={p.productId} className="hover:bg-kopibatin-cream/35">
+                        <td className="py-3.5 pr-3 font-extrabold text-kopibatin-orange-dark">
                           #{idx + 1}
                         </td>
                         <td className="py-3.5 px-3 font-bold text-stone-800">{p.productName}</td>
@@ -374,7 +374,7 @@ export default function ReportsPage() {
                         <td className="py-3.5 px-3 font-bold text-stone-800">
                           {formatRupiah(p.revenue)}
                         </td>
-                        <td className="py-3.5 pl-3 text-right font-extrabold text-poci-green">
+                        <td className="py-3.5 pl-3 text-right font-extrabold text-kopibatin-green">
                           {formatRupiah(p.estimatedProfit)}
                         </td>
                       </tr>
@@ -401,7 +401,7 @@ export default function ReportsPage() {
                 </thead>
                 <tbody className="divide-y divide-stone-100">
                   {(reportData?.financialReport?.dailyFinancials || []).map((f) => (
-                    <tr key={f.date} className="hover:bg-poci-cream/35">
+                    <tr key={f.date} className="hover:bg-kopibatin-cream/35">
                       <td className="py-3.5 pr-3 font-bold text-stone-800">
                         {formatDate(f.date)}
                       </td>
@@ -409,7 +409,7 @@ export default function ReportsPage() {
                         {formatRupiah(f.revenue)}
                       </td>
                       <td className="py-3.5 px-3 text-stone-600">{formatRupiah(f.cogs)}</td>
-                      <td className="py-3.5 pl-3 text-right font-extrabold text-poci-green">
+                      <td className="py-3.5 pl-3 text-right font-extrabold text-kopibatin-green">
                         {formatRupiah(f.grossProfit)}
                       </td>
                     </tr>
@@ -442,7 +442,7 @@ export default function ReportsPage() {
                         : true
                     )
                     .map((i) => (
-                      <tr key={i.id} className="hover:bg-poci-cream/35">
+                      <tr key={i.id} className="hover:bg-kopibatin-cream/35">
                         <td className="py-3 pr-3 text-stone-400 font-semibold">{i.code}</td>
                         <td className="py-3 px-3 font-bold text-stone-800">{i.name}</td>
                         <td className="py-3 px-3 font-extrabold text-stone-800">

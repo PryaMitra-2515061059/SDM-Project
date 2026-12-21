@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --poci-brown-500: #593D32;
-  --poci-brown-700: #392820;
-  --poci-orange-500: #A8754F;
-  --poci-cream-100: #F5EFE6;
-  --poci-ink-900: #29201B;
-  --poci-green-600: #66805B;
-  --poci-red-500: #D9534F;
+  --kopibatin-brown-500: #593D32;
+  --kopibatin-brown-700: #392820;
+  --kopibatin-orange-500: #A8754F;
+  --kopibatin-cream-100: #F5EFE6;
+  --kopibatin-ink-900: #29201B;
+  --kopibatin-green-600: #66805B;
+  --kopibatin-red-500: #D9534F;
 
-  --color-brand: var(--poci-brown-500);
-  --color-accent: var(--poci-orange-500);
-  --color-canvas: var(--poci-cream-100);
+  --color-brand: var(--kopibatin-brown-500);
+  --color-accent: var(--kopibatin-orange-500);
+  --color-canvas: var(--kopibatin-cream-100);
   --color-surface: #FFFFFF;
-  --color-ink: var(--poci-ink-900);
-  --color-focus-ring: var(--poci-orange-500);
+  --color-ink: var(--kopibatin-ink-900);
+  --color-focus-ring: var(--kopibatin-orange-500);
 }
 
 @layer base {
@@ -70,4 +70,65 @@
     color: #000000 !important;
     box-shadow: none !important;
   }
+}
+
+/* Kopi Batin — minimalist visual system */
+:root {
+  --kopibatin-brown-500: #49382D;
+  --kopibatin-brown-700: #352820;
+  --kopibatin-orange-500: #9A8068;
+  --kopibatin-cream-100: #F7F5F1;
+  --kopibatin-ink-900: #302820;
+  --kopibatin-green-600: #647A65;
+  --kopibatin-red-500: #C56B64;
+  --color-brand: #49382D;
+  --color-accent: #9A8068;
+  --color-canvas: #F7F5F1;
+  --color-surface: #FFFFFF;
+  --color-ink: #302820;
+  --color-focus-ring: #9A8068;
+}
+
+/* Keep existing page components functional while giving them one consistent palette. */
+.bg-kopibatin-brown { background-color: #49382D !important; }
+.bg-kopibatin-brown-dark { background-color: #352820 !important; }
+.bg-kopibatin-orange { background-color: #9A8068 !important; }
+.bg-kopibatin-orange-dark { background-color: #795B43 !important; }
+.bg-kopibatin-orange-soft { background-color: #F1EDE6 !important; }
+.bg-kopibatin-cream { background-color: #F7F5F1 !important; }
+.bg-kopibatin-cream-dark { background-color: #EEE9E2 !important; }
+.bg-kopibatin-green { background-color: #647A65 !important; }
+.bg-kopibatin-green-soft { background-color: #EDF2EC !important; }
+.bg-kopibatin-red { background-color: #C56B64 !important; }
+.bg-kopibatin-red-soft { background-color: #FAEEEE !important; }
+.text-kopibatin-brown { color: #49382D !important; }
+.text-kopibatin-orange { color: #9A8068 !important; }
+.text-kopibatin-orange-dark { color: #795B43 !important; }
+.text-kopibatin-green { color: #647A65 !important; }
+.text-kopibatin-red { color: #B85F59 !important; }
+.border-kopibatin-brown { border-color: #49382D !important; }
+.border-kopibatin-orange { border-color: #CDBBA8 !important; }
+.border-kopibatin-green { border-color: #C9D7C8 !important; }
+.border-kopibatin-red { border-color: #E8C8C5 !important; }
+.hover\\:bg-kopibatin-brown-dark:hover { background-color: #352820 !important; }
+.hover\\:bg-kopibatin-orange:hover { background-color: #795B43 !important; }
+.hover\\:bg-kopibatin-orange-dark:hover { background-color: #684D3B !important; }
+.hover\\:bg-kopibatin-cream:hover { background-color: #EEE9E2 !important; }
+.hover\\:bg-kopibatin-cream-dark:hover { background-color: #E8E1D8 !important; }
+.hover\\:text-kopibatin-brown:hover { color: #352820 !important; }
+.focus\\:border-kopibatin-orange:focus { border-color: #9A8068 !important; }
+.focus\\:ring-kopibatin-orange\\/40:focus { --tw-ring-color: rgb(154 128 104 / 0.4) !important; }
+
+body {
+  background: #F7F5F1;
+  color: #302820;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+/* More restrained surfaces across dashboard modules. */
+.shadow-elevated {
+  box-shadow: 0 16px 42px rgba(53, 40, 32, 0.08);
 }

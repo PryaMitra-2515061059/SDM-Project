@@ -126,8 +126,8 @@ export default function DashboardPage() {
               }}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
                 !startDate && period === p.id
-                  ? 'bg-poci-orange text-white shadow-sm'
-                  : 'bg-poci-cream text-stone-600 hover:bg-poci-cream-dark'
+                  ? 'bg-kopibatin-orange text-white shadow-sm'
+                  : 'bg-kopibatin-cream text-stone-600 hover:bg-kopibatin-cream-dark'
               }`}
             >
               {p.label}
@@ -136,8 +136,8 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <div className="flex items-center gap-1.5 bg-poci-cream/70 px-3 py-1.5 rounded-xl border border-stone-200/70">
-            <Calendar className="w-3.5 h-3.5 text-poci-brown" />
+          <div className="flex items-center gap-1.5 bg-kopibatin-cream/70 px-3 py-1.5 rounded-xl border border-stone-200/70">
+            <Calendar className="w-3.5 h-3.5 text-kopibatin-brown" />
             <input
               type="date"
               value={startDate}
@@ -159,7 +159,7 @@ export default function DashboardPage() {
                 setStartDate('');
                 setEndDate('');
               }}
-              className="text-xs font-bold text-poci-red hover:underline"
+              className="text-xs font-bold text-kopibatin-red hover:underline"
             >
               Reset
             </button>
@@ -209,11 +209,11 @@ export default function DashboardPage() {
             </div>
             <div className="flex items-center gap-4 text-xs font-semibold">
               <span className="inline-flex items-center gap-1.5 text-stone-600">
-                <span className="w-2.5 h-2.5 rounded-sm bg-poci-orange" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-kopibatin-orange" />
                 Pendapatan
               </span>
               <span className="inline-flex items-center gap-1.5 text-stone-600">
-                <span className="w-2.5 h-2.5 rounded-sm bg-poci-brown" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-kopibatin-brown" />
                 Estimasi HPP
               </span>
             </div>
@@ -290,7 +290,7 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => navigate('/reports')}
-              className="text-xs font-bold text-poci-orange-dark hover:underline inline-flex items-center gap-0.5"
+              className="text-xs font-bold text-kopibatin-orange-dark hover:underline inline-flex items-center gap-0.5"
             >
               Detail <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
@@ -366,13 +366,13 @@ export default function DashboardPage() {
                   value={searchTx}
                   onChange={(e) => setSearchTx(e.target.value)}
                   placeholder="Cari transaksi..."
-                  className="pl-8 pr-3 py-1.5 rounded-full bg-poci-cream/70 border border-stone-200/70 text-xs focus:outline-none focus:border-poci-orange"
+                  className="pl-8 pr-3 py-1.5 rounded-full bg-kopibatin-cream/70 border border-stone-200/70 text-xs focus:outline-none focus:border-kopibatin-orange"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => navigate('/transactions')}
-                className="px-3 py-1.5 rounded-full bg-poci-cream hover:bg-poci-cream-dark text-poci-brown text-xs font-bold transition"
+                className="px-3 py-1.5 rounded-full bg-kopibatin-cream hover:bg-kopibatin-cream-dark text-kopibatin-brown text-xs font-bold transition"
               >
                 Semua →
               </button>
@@ -402,7 +402,7 @@ export default function DashboardPage() {
                     <tr
                       key={tx.id}
                       onClick={() => setSelectedTx(tx)}
-                      className="hover:bg-poci-cream/40 cursor-pointer transition"
+                      className="hover:bg-kopibatin-cream/40 cursor-pointer transition"
                     >
                       <td className="py-3.5 pr-3 font-bold text-stone-800">
                         {tx.transactionNumber}
@@ -434,13 +434,13 @@ export default function DashboardPage() {
 
         <div className="lg:col-span-4 bg-white rounded-3xl p-6 shadow-card border border-stone-100 flex flex-col">
           <div className="flex items-center justify-between gap-2 mb-5">
-            <div className="flex bg-poci-cream p-1 rounded-xl">
+            <div className="flex bg-kopibatin-cream p-1 rounded-xl">
               <button
                 type="button"
                 onClick={() => setRightTab('topProducts')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                   rightTab === 'topProducts'
-                    ? 'bg-white text-poci-brown shadow-sm'
+                    ? 'bg-white text-kopibatin-brown shadow-sm'
                     : 'text-stone-500 hover:text-stone-800'
                 }`}
               >
@@ -451,13 +451,13 @@ export default function DashboardPage() {
                 onClick={() => setRightTab('lowStock')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
                   rightTab === 'lowStock'
-                    ? 'bg-white text-poci-red shadow-sm'
+                    ? 'bg-white text-kopibatin-red shadow-sm'
                     : 'text-stone-500 hover:text-stone-800'
                 }`}
               >
                 Stok Kritis
                 {lowStock.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-poci-red text-white text-[10px]">
+                  <span className="px-1.5 py-0.2 rounded-full bg-kopibatin-red text-white text-[10px]">
                     {lowStock.length}
                   </span>
                 )}
@@ -479,7 +479,7 @@ export default function DashboardPage() {
                     onClick={() => navigate('/products')}
                     className="flex items-center gap-3 cursor-pointer group"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-poci-orange-soft text-poci-orange-dark flex items-center justify-center shrink-0 overflow-hidden border border-poci-orange/20">
+                    <div className="w-10 h-10 rounded-xl bg-kopibatin-orange-soft text-kopibatin-orange-dark flex items-center justify-center shrink-0 overflow-hidden border border-kopibatin-orange/20">
                       {prod.imageUrl ? (
                         <img src={prod.imageUrl} alt={prod.name} className="w-full h-full object-cover" />
                       ) : (
@@ -488,7 +488,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between text-xs mb-1.5">
-                        <span className="font-bold text-stone-800 truncate group-hover:text-poci-orange-dark transition">
+                        <span className="font-bold text-stone-800 truncate group-hover:text-kopibatin-orange-dark transition">
                           {prod.name}{' '}
                           <span className="text-stone-400 font-medium">{prod.percentage}%</span>
                         </span>
@@ -498,7 +498,7 @@ export default function DashboardPage() {
                       </div>
                       <div className="h-1.5 w-full bg-stone-100 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-poci-orange rounded-full transition-all duration-300"
+                          className="h-full bg-kopibatin-orange rounded-full transition-all duration-300"
                           style={{ width: `${Math.max(8, prod.percentage)}%` }}
                         />
                       </div>
@@ -523,20 +523,20 @@ export default function DashboardPage() {
                   <div
                     key={ing.id}
                     onClick={() => navigate('/inventory')}
-                    className="p-3 rounded-2xl bg-poci-red-soft/50 border border-poci-red/15 cursor-pointer hover:bg-poci-red-soft transition"
+                    className="p-3 rounded-2xl bg-kopibatin-red-soft/50 border border-kopibatin-red/15 cursor-pointer hover:bg-kopibatin-red-soft transition"
                   >
                     <div className="flex items-center justify-between text-xs mb-1.5">
                       <span className="font-bold text-stone-800 flex items-center gap-1.5">
-                        <AlertTriangle className="w-3.5 h-3.5 text-poci-red shrink-0" />
+                        <AlertTriangle className="w-3.5 h-3.5 text-kopibatin-red shrink-0" />
                         {ing.name}
                       </span>
-                      <span className="font-extrabold text-poci-red">
+                      <span className="font-extrabold text-kopibatin-red">
                         {ing.currentStock} / {ing.minimumStock} {ing.unit}
                       </span>
                     </div>
                     <div className="h-1.5 w-full bg-white rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-poci-red rounded-full"
+                        className="h-full bg-kopibatin-red rounded-full"
                         style={{ width: `${Math.max(6, pct)}%` }}
                       />
                     </div>
@@ -546,7 +546,7 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => navigate('/purchases')}
-                className="w-full mt-2 py-2.5 rounded-xl bg-poci-brown text-white text-xs font-bold hover:bg-poci-brown-dark transition"
+                className="w-full mt-2 py-2.5 rounded-xl bg-kopibatin-brown text-white text-xs font-bold hover:bg-kopibatin-brown-dark transition"
               >
                 Buat Pembelian Restock →
               </button>

@@ -332,14 +332,14 @@ model PurchaseDetail {
 model BusinessSetting {
   id                   Int      @id @default(1)
   businessName         String   @default("Kopi Batin") @map("business_name") @db.VarChar(150)
-  tagline              String   @default("Segar, Manis, Nikmat Khas Teh Poci Asli") @db.VarChar(255)
+  tagline              String   @default("Kopi berkualitas, cerita di setiap cangkir") @db.VarChar(255)
   logoUrl              String?  @map("logo_url") @db.Text
   outletName           String   @default("Outlet Utama Kopi Batin") @map("outlet_name") @db.VarChar(150)
   address              String   @default("Jl. Raya Nusantara No. 88, Indonesia") @db.Text
   phone                String   @default("0812-3456-7890") @db.VarChar(30)
-  email                String?  @default("halo@estehpoci.id") @db.VarChar(150)
-  receiptHeader        String   @default("ES TEH POCI NUSANTARA") @map("receipt_header") @db.Text
-  receiptFooter        String   @default("Terima kasih telah menikmati kesegaran Kopi Batin! Simpan struk ini sebagai bukti pembayaran yang sah.") @map("receipt_footer") @db.Text
+  email                String?  @default("outlet@kopi.batin.id") @db.VarChar(150)
+  receiptHeader        String   @default("KOPI BATIN") @map("receipt_header") @db.Text
+  receiptFooter        String   @default("Terima kasih telah memilih Kopi Batin. Sampai jumpa kembali!.") @map("receipt_footer") @db.Text
   showLogoOnReceipt    Boolean  @default(true) @map("show_logo_on_receipt")
   showCustomerOnReceipt Boolean @default(true) @map("show_customer_on_receipt")
   defaultMinStockAlert Decimal  @default(10) @map("default_min_stock_alert") @db.Decimal(12, 2)

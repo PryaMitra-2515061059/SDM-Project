@@ -31,18 +31,18 @@ export function ToastProvider({ children }) {
               key={t.id}
               className={`pointer-events-auto flex items-start gap-3 rounded-2xl px-4 py-3.5 shadow-elevated border backdrop-blur-sm transition-all duration-200 ${
                 isError
-                  ? 'bg-white border-poci-red/30 text-stone-800'
+                  ? 'bg-white border-kopibatin-red/30 text-stone-800'
                   : isInfo
-                  ? 'bg-white border-poci-orange/40 text-stone-800'
-                  : 'bg-white border-poci-green/35 text-stone-800'
+                  ? 'bg-white border-kopibatin-orange/40 text-stone-800'
+                  : 'bg-white border-kopibatin-green/35 text-stone-800'
               }`}
             >
               {isError ? (
-                <AlertCircle className="w-5 h-5 text-poci-red shrink-0 mt-0.5" />
+                <AlertCircle className="w-5 h-5 text-kopibatin-red shrink-0 mt-0.5" />
               ) : isInfo ? (
-                <Info className="w-5 h-5 text-poci-orange shrink-0 mt-0.5" />
+                <Info className="w-5 h-5 text-kopibatin-orange shrink-0 mt-0.5" />
               ) : (
-                <CheckCircle2 className="w-5 h-5 text-poci-green shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-kopibatin-green shrink-0 mt-0.5" />
               )}
               <p className="text-sm font-medium leading-snug flex-1">{t.message}</p>
               <button

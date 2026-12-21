@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🍵 Memulai proses seeding database KopiBatin POS...');
+  console.log('☕ Memulai proses seeding database Kopi Batin POS...');
 
   // 1. Roles
   const rolesData = [
@@ -103,17 +103,24 @@ async function main() {
   // 3. Business Settings & Payment Methods
   await prisma.businessSetting.upsert({
     where: { id: 1 },
-    update: {},
+    update: {
+      businessName: 'Kopi Batin',
+      tagline: 'Kopi berkualitas, cerita di setiap cangkir',
+      outletName: 'Kopi Batin - Outlet Utama',
+      email: 'outlet@kopibatin.id',
+      receiptHeader: 'KOPI BATIN\nOutlet Utama',
+      receiptFooter: 'Terima kasih telah memilih Kopi Batin. Sampai jumpa kembali!',
+    },
     create: {
       id: 1,
       businessName: 'Kopi Batin',
-      tagline: 'Kopi dan cerita, selalu dekat di hati',
-      outletName: 'Kopi Batin',
+      tagline: 'Kopi berkualitas, cerita di setiap cangkir',
+      outletName: 'Kopi Batin - Outlet Utama',
       address: 'Bandar Lampung',
       phone: '0812-8899-7766',
-      email: 'outlet@estehpoci.id',
-      receiptHeader: 'ES TEH POCI NUSANTARA\nOutlet Rajabasa',
-      receiptFooter: 'Terima kasih telah berbelanja!\nNikmati kesegaran Teh Poci asli setiap hari.',
+      email: 'outlet@kopibatin.id',
+      receiptHeader: 'KOPI BATIN\nOutlet Utama',
+      receiptFooter: 'Terima kasih telah memilih Kopi Batin. Sampai jumpa kembali!',
       showLogoOnReceipt: true,
       showCustomerOnReceipt: true,
       defaultMinStockAlert: 15,
@@ -152,11 +159,10 @@ async function main() {
 
   // 4. Categories
   const categoriesInput = [
-    { name: 'Kopi Berbasis Espresso', description: 'Varian teh poci melati klasik segar', icon: 'Leaf' },
-    { name: 'Kopi Susu Series', description: 'Perpaduan teh poci pilihan dengan susu creamy', icon: 'Milk' },
-    { name: 'Non-Kopi Series', description: 'Kesegaran teh poci dengan sari buah asli', icon: 'Citrus' },
-    { name: 'Teh & Minuman Segar', description: 'Minuman segar probiotik dan soda buah', icon: 'Sparkles' },
-    { name: 'Makanan & Topping', description: 'Camilan pendamping dan ekstra topping', icon: 'Cookie' },
+    { name: 'Espresso Based', description: 'Minuman berbasis espresso dengan karakter kopi yang kuat dan seimbang.', icon: 'Coffee' },
+    { name: 'Kopi Susu', description: 'Perpaduan espresso, susu segar, dan racikan rasa khas Kopi Batin.', icon: 'Milk' },
+    { name: 'Non-Kopi', description: 'Pilihan minuman tanpa kopi untuk semua selera.', icon: 'CupSoda' },
+    { name: 'Add-ons', description: 'Tambahan espresso dan pelengkap minuman.', icon: 'PlusCircle' },
   ];
 
   const categoryMap = {};
@@ -165,24 +171,23 @@ async function main() {
     categoryMap[c.name] = saved;
   }
 
-  // 5. Ingredients (Bahan Baku)
+  // 5. Ingredients (Bahan Baku Kopi Batin)
   const ingredientsInput = [
-    { code: 'ING-001', name: 'Biji Kopi Arabika', unit: 'ml', currentStock: 25000, minimumStock: 5000, costPerUnit: 8 },
+    { code: 'ING-001', name: 'Biji Kopi Arabika', unit: 'gram', currentStock: 25000, minimumStock: 5000, costPerUnit: 80 },
     { code: 'ING-002', name: 'Gula Aren Cair', unit: 'ml', currentStock: 18000, minimumStock: 4000, costPerUnit: 15 },
     { code: 'ING-003', name: 'Es Batu Kristal', unit: 'gram', currentStock: 45000, minimumStock: 10000, costPerUnit: 3 },
     { code: 'ING-004', name: 'Air Mineral', unit: 'ml', currentStock: 60000, minimumStock: 15000, costPerUnit: 2 },
     { code: 'ING-005', name: 'Cup Regular 16oz', unit: 'pcs', currentStock: 420, minimumStock: 100, costPerUnit: 650 },
     { code: 'ING-006', name: 'Cup Jumbo 22oz', unit: 'pcs', currentStock: 350, minimumStock: 100, costPerUnit: 850 },
-    { code: 'ING-007', name: 'Sedotan Steril Higienis', unit: 'pcs', currentStock: 780, minimumStock: 150, costPerUnit: 120 },
-    { code: 'ING-008', name: 'Lid Sealer Roll Cup', unit: 'pcs', currentStock: 900, minimumStock: 200, costPerUnit: 90 },
-    { code: 'ING-009', name: 'Krimer Kental Manis', unit: 'ml', currentStock: 8500, minimumStock: 2000, costPerUnit: 28 },
-    { code: 'ING-010', name: 'Susu UHT Full Cream', unit: 'ml', currentStock: 12000, minimumStock: 3000, costPerUnit: 20 },
-    // 3 low-stock items to highlight inventory alert & red bars
-    { code: 'ING-011', name: 'Sirup Lemon Segar', unit: 'ml', currentStock: 650, minimumStock: 1200, costPerUnit: 35 },
-    { code: 'ING-012', name: 'Sirup Leci Premium', unit: 'ml', currentStock: 480, minimumStock: 1000, costPerUnit: 38 },
-    { code: 'ING-013', name: 'Bubuk Matcha Uji', unit: 'gram', currentStock: 210, minimumStock: 400, costPerUnit: 180 },
-    { code: 'ING-014', name: 'Jelly & Cincau Hitam', unit: 'gram', currentStock: 4500, minimumStock: 1000, costPerUnit: 25 },
-    { code: 'ING-015', name: 'Minuman Yakult Botol', unit: 'pcs', currentStock: 85, minimumStock: 25, costPerUnit: 2100 },
+    { code: 'ING-007', name: 'Sedotan', unit: 'pcs', currentStock: 780, minimumStock: 150, costPerUnit: 120 },
+    { code: 'ING-008', name: 'Lid Sealer Cup', unit: 'pcs', currentStock: 900, minimumStock: 200, costPerUnit: 90 },
+    { code: 'ING-009', name: 'Susu UHT Full Cream', unit: 'ml', currentStock: 12000, minimumStock: 3000, costPerUnit: 20 },
+    { code: 'ING-010', name: 'Krimer Kental Manis', unit: 'ml', currentStock: 8500, minimumStock: 2000, costPerUnit: 28 },
+    { code: 'ING-011', name: 'Sirup Karamel', unit: 'ml', currentStock: 650, minimumStock: 1200, costPerUnit: 35 },
+    { code: 'ING-012', name: 'Sirup Vanila', unit: 'ml', currentStock: 480, minimumStock: 1000, costPerUnit: 38 },
+    { code: 'ING-013', name: 'Bubuk Matcha', unit: 'gram', currentStock: 210, minimumStock: 400, costPerUnit: 180 },
+    { code: 'ING-014', name: 'Bubuk Cokelat', unit: 'gram', currentStock: 4500, minimumStock: 1000, costPerUnit: 25 },
+    { code: 'ING-015', name: 'Saus Cokelat', unit: 'ml', currentStock: 850, minimumStock: 250, costPerUnit: 35 },
   ];
 
   const ingMap = {};
@@ -191,212 +196,104 @@ async function main() {
     ingMap[ing.code] = saved;
   }
 
-  // 6. Products + Variants + Recipes
+  // 6. Produk Kopi Batin + varian + resep
   const productsCatalog = [
     {
-      sku: 'POCI-001',
-      name: 'Kopi Batin Original',
-      categoryId: categoryMap['Kopi Berbasis Espresso'].id,
-      imageUrl: '/drinks/original-tea.svg',
-      costPrice: 2300,
-      sellingPrice: 5000,
-      description: 'Es teh melati khas Poci dengan aroma sepat-wangi autentik.',
+      sku: 'KB-001', name: 'Kopi Tubruk', categoryId: categoryMap['Espresso Based'].id,
+      imageUrl: '/drinks/kopi-tubruk.svg', costPrice: 2200, sellingPrice: 8000,
+      description: 'Kopi hitam dengan karakter kuat dan aroma biji kopi pilihan.',
       variants: [
         { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
         { name: 'Jumbo (22 oz)', priceAdjustment: 3000, costAdjustment: 900, recipeMultiplier: 1.35 },
       ],
-      recipes: [
-        { code: 'ING-001', qty: 120 },
-        { code: 'ING-002', qty: 35 },
-        { code: 'ING-003', qty: 150 },
-        { code: 'ING-004', qty: 80 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-        { code: 'ING-008', qty: 1 },
-      ],
+      recipes: [ { code: 'ING-001', qty: 18 }, { code: 'ING-004', qty: 150 }, { code: 'ING-003', qty: 100 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
     },
     {
-      sku: 'POCI-002',
-      name: 'Kopi Batin Tawar Segar',
-      categoryId: categoryMap['Kopi Berbasis Espresso'].id,
-      imageUrl: '/drinks/plain-tea.svg',
-      costPrice: 1800,
-      sellingPrice: 4000,
-      description: 'Seduhan teh poci melati murni tanpa tambahan gula.',
+      sku: 'KB-002', name: 'Iced Americano', categoryId: categoryMap['Espresso Based'].id,
+      imageUrl: '/drinks/iced-americano.svg', costPrice: 2500, sellingPrice: 10000,
+      description: 'Espresso dengan air mineral dan es, ringan namun tetap berkarakter.',
       variants: [
         { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
-        { name: 'Jumbo (22 oz)', priceAdjustment: 2000, costAdjustment: 700, recipeMultiplier: 1.35 },
+        { name: 'Jumbo (22 oz)', priceAdjustment: 3000, costAdjustment: 900, recipeMultiplier: 1.35 },
       ],
-      recipes: [
-        { code: 'ING-001', qty: 140 },
-        { code: 'ING-003', qty: 150 },
-        { code: 'ING-004', qty: 90 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-        { code: 'ING-008', qty: 1 },
-      ],
+      recipes: [ { code: 'ING-001', qty: 18 }, { code: 'ING-004', qty: 120 }, { code: 'ING-003', qty: 150 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
     },
     {
-      sku: 'POCI-003',
-      name: 'Kopi Susu Batin',
-      categoryId: categoryMap['Kopi Susu Series'].id,
-      imageUrl: '/drinks/milk-tea.svg',
-      costPrice: 4200,
-      sellingPrice: 10000,
-      description: 'Teh poci pekat dikocok lembut bersama susu full cream dan krimer.',
+      sku: 'KB-003', name: 'Cafe Latte', categoryId: categoryMap['Kopi Susu'].id,
+      imageUrl: '/drinks/cafe-latte.svg', costPrice: 4300, sellingPrice: 15000,
+      description: 'Espresso berpadu susu full cream dengan rasa lembut dan seimbang.',
       variants: [
         { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
-        { name: 'Jumbo (22 oz)', priceAdjustment: 3000, costAdjustment: 1400, recipeMultiplier: 1.3 },
+        { name: 'Jumbo (22 oz)', priceAdjustment: 4000, costAdjustment: 1400, recipeMultiplier: 1.3 },
       ],
-      recipes: [
-        { code: 'ING-001', qty: 120 },
-        { code: 'ING-009', qty: 40 },
-        { code: 'ING-010', qty: 80 },
-        { code: 'ING-003', qty: 150 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-        { code: 'ING-008', qty: 1 },
-      ],
+      recipes: [ { code: 'ING-001', qty: 18 }, { code: 'ING-009', qty: 150 }, { code: 'ING-003', qty: 100 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
     },
     {
-      sku: 'POCI-004',
-      name: 'Matcha Latte',
-      categoryId: categoryMap['Kopi Susu Series'].id,
-      imageUrl: '/drinks/matcha-tea.svg',
-      costPrice: 5800,
-      sellingPrice: 13000,
-      description: 'Perpaduan bubuk Matcha Jepang lembut dengan susu segar dan teh melati.',
+      sku: 'KB-004', name: 'Cappuccino', categoryId: categoryMap['Kopi Susu'].id,
+      imageUrl: '/drinks/cappuccino.svg', costPrice: 4200, sellingPrice: 15000,
+      description: 'Espresso dengan susu dan foam lembut untuk sensasi creamy.',
+      variants: [
+        { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
+        { name: 'Jumbo (22 oz)', priceAdjustment: 4000, costAdjustment: 1400, recipeMultiplier: 1.3 },
+      ],
+      recipes: [ { code: 'ING-001', qty: 18 }, { code: 'ING-009', qty: 130 }, { code: 'ING-010', qty: 15 }, { code: 'ING-003', qty: 100 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
+    },
+    {
+      sku: 'KB-005', name: 'Kopi Susu Gula Aren', categoryId: categoryMap['Kopi Susu'].id,
+      imageUrl: '/drinks/kopi-susu-gula-aren.svg', costPrice: 4500, sellingPrice: 15000,
+      description: 'Espresso, susu segar, dan manis legit gula aren racikan Kopi Batin.',
+      variants: [
+        { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
+        { name: 'Jumbo (22 oz)', priceAdjustment: 4000, costAdjustment: 1500, recipeMultiplier: 1.3 },
+      ],
+      recipes: [ { code: 'ING-001', qty: 18 }, { code: 'ING-002', qty: 25 }, { code: 'ING-009', qty: 120 }, { code: 'ING-003', qty: 120 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
+    },
+    {
+      sku: 'KB-006', name: 'Mocha Latte', categoryId: categoryMap['Kopi Susu'].id,
+      imageUrl: '/drinks/mocha-latte.svg', costPrice: 5200, sellingPrice: 17000,
+      description: 'Perpaduan espresso, susu, dan cokelat dengan rasa kaya.',
+      variants: [
+        { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
+        { name: 'Jumbo (22 oz)', priceAdjustment: 4000, costAdjustment: 1600, recipeMultiplier: 1.3 },
+      ],
+      recipes: [ { code: 'ING-001', qty: 18 }, { code: 'ING-014', qty: 18 }, { code: 'ING-009', qty: 130 }, { code: 'ING-003', qty: 100 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
+    },
+    {
+      sku: 'KB-007', name: 'Caramel Macchiato', categoryId: categoryMap['Kopi Susu'].id,
+      imageUrl: '/drinks/caramel-macchiato.svg', costPrice: 5000, sellingPrice: 18000,
+      description: 'Susu creamy, espresso, dan sentuhan sirup karamel.',
+      variants: [
+        { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
+        { name: 'Jumbo (22 oz)', priceAdjustment: 4000, costAdjustment: 1600, recipeMultiplier: 1.3 },
+      ],
+      recipes: [ { code: 'ING-001', qty: 18 }, { code: 'ING-011', qty: 20 }, { code: 'ING-009', qty: 130 }, { code: 'ING-003', qty: 100 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
+    },
+    {
+      sku: 'KB-008', name: 'Matcha Latte', categoryId: categoryMap['Non-Kopi'].id,
+      imageUrl: '/drinks/matcha-latte.svg', costPrice: 5800, sellingPrice: 16000,
+      description: 'Bubuk matcha dengan susu segar, lembut dan aromatik.',
       variants: [
         { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
         { name: 'Jumbo (22 oz)', priceAdjustment: 4000, costAdjustment: 1800, recipeMultiplier: 1.3 },
       ],
-      recipes: [
-        { code: 'ING-013', qty: 15 },
-        { code: 'ING-010', qty: 120 },
-        { code: 'ING-002', qty: 30 },
-        { code: 'ING-003', qty: 150 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-        { code: 'ING-008', qty: 1 },
-      ],
+      recipes: [ { code: 'ING-013', qty: 18 }, { code: 'ING-009', qty: 150 }, { code: 'ING-002', qty: 15 }, { code: 'ING-003', qty: 100 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
     },
     {
-      sku: 'POCI-005',
-      name: 'Kopi Susu Cincau',
-      categoryId: categoryMap['Kopi Susu Series'].id,
-      imageUrl: '/drinks/cincau-milk.svg',
-      costPrice: 4900,
-      sellingPrice: 12000,
-      description: 'Milk tea poci dengan potongan cincau hitam kenyal menyegarkan.',
+      sku: 'KB-009', name: 'Chocolate Cream', categoryId: categoryMap['Non-Kopi'].id,
+      imageUrl: '/drinks/chocolate-cream.svg', costPrice: 4200, sellingPrice: 14000,
+      description: 'Minuman cokelat dengan susu full cream dan saus cokelat.',
       variants: [
         { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
-        { name: 'Jumbo (22 oz)', priceAdjustment: 3000, costAdjustment: 1500, recipeMultiplier: 1.3 },
+        { name: 'Jumbo (22 oz)', priceAdjustment: 3000, costAdjustment: 1300, recipeMultiplier: 1.3 },
       ],
-      recipes: [
-        { code: 'ING-001', qty: 110 },
-        { code: 'ING-009', qty: 35 },
-        { code: 'ING-010', qty: 70 },
-        { code: 'ING-014', qty: 50 },
-        { code: 'ING-003', qty: 140 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-      ],
+      recipes: [ { code: 'ING-014', qty: 25 }, { code: 'ING-015', qty: 15 }, { code: 'ING-009', qty: 150 }, { code: 'ING-003', qty: 100 }, { code: 'ING-005', qty: 1 }, { code: 'ING-007', qty: 1 }, { code: 'ING-008', qty: 1 } ],
     },
     {
-      sku: 'POCI-006',
-      name: 'Lemon Tea',
-      categoryId: categoryMap['Non-Kopi Series'].id,
-      imageUrl: '/drinks/lemon-tea.svg',
-      costPrice: 3500,
-      sellingPrice: 8000,
-      description: 'Kesegaran asam manis lemon asli berpadu teh melati Poci dingin.',
-      variants: [
-        { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
-        { name: 'Jumbo (22 oz)', priceAdjustment: 3000, costAdjustment: 1100, recipeMultiplier: 1.3 },
-      ],
-      recipes: [
-        { code: 'ING-001', qty: 120 },
-        { code: 'ING-011', qty: 35 },
-        { code: 'ING-002', qty: 25 },
-        { code: 'ING-003', qty: 160 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-        { code: 'ING-008', qty: 1 },
-      ],
-    },
-    {
-      sku: 'POCI-007',
-      name: 'Lychee Tea',
-      categoryId: categoryMap['Non-Kopi Series'].id,
-      imageUrl: '/drinks/lychee-tea.svg',
-      costPrice: 3900,
-      sellingPrice: 9000,
-      description: 'Teh poci dingin dengan aroma buah leci manis menyegarkan.',
-      variants: [
-        { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
-        { name: 'Jumbo (22 oz)', priceAdjustment: 3000, costAdjustment: 1200, recipeMultiplier: 1.3 },
-      ],
-      recipes: [
-        { code: 'ING-001', qty: 120 },
-        { code: 'ING-012', qty: 35 },
-        { code: 'ING-002', qty: 20 },
-        { code: 'ING-003', qty: 160 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-        { code: 'ING-008', qty: 1 },
-      ],
-    },
-    {
-      sku: 'POCI-008',
-      name: 'Leci Yakult',
-      categoryId: categoryMap['Teh & Minuman Segar'].id,
-      imageUrl: '/drinks/yakult-tea.svg',
-      costPrice: 5600,
-      sellingPrice: 13000,
-      description: 'Kombinasi Yakult dingin, teh melati, dan sirup leci favorit pelanggan.',
-      variants: [
-        { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
-        { name: 'Jumbo (22 oz)', priceAdjustment: 3000, costAdjustment: 1400, recipeMultiplier: 1.25 },
-      ],
-      recipes: [
-        { code: 'ING-001', qty: 100 },
-        { code: 'ING-015', qty: 1 },
-        { code: 'ING-012', qty: 25 },
-        { code: 'ING-003', qty: 150 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-      ],
-    },
-    {
-      sku: 'POCI-009',
-      name: 'Lemon Yakult',
-      categoryId: categoryMap['Teh & Minuman Segar'].id,
-      imageUrl: '/drinks/lemon-yakult.svg',
-      costPrice: 5400,
-      sellingPrice: 12000,
-      description: 'Paduan Yakult dan lemon tea yang segar melepas dahaga.',
-      variants: [
-        { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1.0 },
-      ],
-      recipes: [
-        { code: 'ING-001', qty: 100 },
-        { code: 'ING-015', qty: 1 },
-        { code: 'ING-011', qty: 25 },
-        { code: 'ING-003', qty: 150 },
-        { code: 'ING-005', qty: 1 },
-        { code: 'ING-007', qty: 1 },
-      ],
-    },
-    {
-      sku: 'POCI-010',
-      name: 'Ekstra Topping Jelly Cincau',
-      categoryId: categoryMap['Makanan & Topping'].id,
-      imageUrl: '/drinks/jelly-topping.svg',
-      costPrice: 1200,
-      sellingPrice: 3000,
-      description: 'Tambahan porsi cincau hitam & jelly kenyal untuk semua varian minuman.',
+      sku: 'KB-010', name: 'Extra Shot Espresso', categoryId: categoryMap['Add-ons'].id,
+      imageUrl: '/drinks/extra-shot.svg', costPrice: 1500, sellingPrice: 5000,
+      description: 'Tambahan satu shot espresso untuk memperkuat rasa minuman.',
       variants: [],
-      recipes: [{ code: 'ING-014', qty: 45 }],
+      recipes: [ { code: 'ING-001', qty: 18 } ],
     },
   ];
 
@@ -412,9 +309,7 @@ async function main() {
         sellingPrice: item.sellingPrice,
         description: item.description,
         isAvailable: true,
-        variants: {
-          create: item.variants,
-        },
+        variants: { create: item.variants },
         recipes: {
           create: item.recipes.map((r) => ({
             ingredientId: ingMap[r.code].id,
@@ -424,7 +319,6 @@ async function main() {
       },
       include: { variants: true, recipes: true },
     });
-    // Link Jumbo (22 oz) variants explicitly to Cup Jumbo 22oz (ING-006)
     const jumboVariant = prod.variants.find((v) => v.name.toLowerCase().includes('jumbo'));
     if (jumboVariant && ingMap['ING-006']) {
       await prisma.productRecipe.create({
@@ -447,8 +341,8 @@ async function main() {
       name: 'CV Pemasok Kopi Nusantara',
       contactPerson: 'Pak Hendro',
       phone: '0811-2233-4455',
-      email: 'order@tehpocidistribusi.co.id',
-      address: 'Jl. Industri Teh Melati No. 12, Slawi - Tegal',
+      email: 'pemasok@kopinusantara.example',
+      address: 'Jl. Industri Kopi Nusantara No. 12, Bandar Lampung',
     },
   });
 
@@ -486,12 +380,12 @@ async function main() {
       receivedById: userMap.stok.id,
       purchaseDate: fiveDaysAgo,
       receivedAt: fiveDaysAgo,
-      totalAmount: 470000,
+      totalAmount: 2270000,
       status: 'RECEIVED',
-      notes: 'Restock rutin mingguan teh poci & gula cair',
+      notes: 'Restock rutin mingguan biji kopi dan gula aren',
       details: {
         create: [
-          { ingredientId: ingMap['ING-001'].id, quantity: 25000, unitPrice: 8, subtotal: 200000 },
+          { ingredientId: ingMap['ING-001'].id, quantity: 25000, unitPrice: 80, subtotal: 2000000 },
           { ingredientId: ingMap['ING-002'].id, quantity: 18000, unitPrice: 15, subtotal: 270000 },
         ],
       },
@@ -507,7 +401,7 @@ async function main() {
       purchaseDate: new Date(),
       totalAmount: 152500,
       status: 'PENDING',
-      notes: 'Restock bahan baku sirup lemon, sirup leci, dan bubuk matcha yang menipis',
+      notes: 'Restock sirup karamel, sirup vanila, dan bubuk matcha yang menipis',
       details: {
         create: [
           { ingredientId: ingMap['ING-011'].id, quantity: 1500, unitPrice: 35, subtotal: 52500 },
@@ -626,7 +520,7 @@ async function main() {
         stockAfter: 28500,
         referenceType: 'PURCHASE',
         referenceId: 'PO-20261205-0001',
-        notes: 'Penerimaan PO rutin teh poci melati',
+        notes: 'Penerimaan bahan baku biji kopi Arabika',
         createdAt: fiveDaysAgo,
       },
       {
@@ -649,14 +543,14 @@ async function main() {
         stockAfter: 650,
         referenceType: 'TRANSACTION',
         referenceId: 'TRX-PENJUALAN',
-        notes: 'Pemakaian Sirup Lemon Segar untuk Es Lemon Tea',
+        notes: 'Pemakaian biji kopi untuk minuman espresso',
       },
     ],
   });
 
-  console.log('✅ Seeding database KopiBatin POS selesai dengan sukses!');
+  console.log('✅ Seeding database Kopi Batin POS selesai dengan sukses!');
   console.log('------------------------------------------------------------');
-  console.log('Akun Default KopiBatin POS (Password semua akun: password123):');
+  console.log('Akun Default Kopi Batin POS (Password semua akun: password123):');
   console.log('1. Owner          -> username: owner   | email: owner@kopibatin.id');
   console.log('2. Admin          -> username: admin   | email: admin@kopibatin.id');
   console.log('3. Kasir          -> username: kasir   | email: kasir@kopibatin.id');

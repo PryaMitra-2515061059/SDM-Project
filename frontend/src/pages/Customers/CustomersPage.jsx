@@ -112,7 +112,7 @@ export default function CustomersPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama atau nomor HP..."
-              className="pl-9 pr-4 py-2 rounded-full bg-white border border-stone-200 text-xs focus:outline-none focus:border-poci-orange"
+              className="pl-9 pr-4 py-2 rounded-full bg-white border border-stone-200 text-xs focus:outline-none focus:border-kopibatin-orange"
             />
           </div>
           <button
@@ -122,7 +122,7 @@ export default function CustomersPage() {
               setForm({ name: '', phone: '', email: '', address: '', notes: '' });
               setFormOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-poci-brown hover:bg-poci-brown-dark text-white text-xs font-extrabold shadow-sm transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-kopibatin-brown hover:bg-kopibatin-brown-dark text-white text-xs font-extrabold shadow-sm transition"
           >
             <UserPlus className="w-3.5 h-3.5" />
             Tambah Pelanggan
@@ -180,10 +180,10 @@ export default function CustomersPage() {
               </thead>
               <tbody className="divide-y divide-stone-100">
                 {customers.map((c) => (
-                  <tr key={c.id} className="hover:bg-poci-cream/35 transition">
+                  <tr key={c.id} className="hover:bg-kopibatin-cream/35 transition">
                     <td className="py-3.5 pr-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-poci-orange/15 text-poci-brown font-extrabold text-xs flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-kopibatin-orange/15 text-kopibatin-brown font-extrabold text-xs flex items-center justify-center shrink-0">
                           {getInitials(c.name)}
                         </div>
                         <div>
@@ -201,7 +201,7 @@ export default function CustomersPage() {
                     <td className="py-3.5 px-3 font-bold text-stone-700">
                       {c.transactionCount} Transaksi
                     </td>
-                    <td className="py-3.5 px-3 font-extrabold text-poci-brown">
+                    <td className="py-3.5 px-3 font-extrabold text-kopibatin-brown">
                       {formatRupiah(c.totalSpent)}
                     </td>
                     <td className="py-3.5 px-3 text-stone-500">
@@ -212,7 +212,7 @@ export default function CustomersPage() {
                         <button
                           type="button"
                           onClick={() => openPurchaseHistory(c)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-poci-cream hover:bg-poci-orange hover:text-white text-poci-brown font-bold text-[11px] transition"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-kopibatin-cream hover:bg-kopibatin-orange hover:text-white text-kopibatin-brown font-bold text-[11px] transition"
                         >
                           <History className="w-3.5 h-3.5" />
                           Riwayat Pembelian
@@ -280,7 +280,7 @@ export default function CustomersPage() {
                     .map((d) => d.productNameSnapshot)
                     .join(', ');
                   return (
-                    <tr key={tx.id} className="hover:bg-poci-cream/35">
+                    <tr key={tx.id} className="hover:bg-kopibatin-cream/35">
                       <td className="py-3 px-3">
                         <p className="font-extrabold text-stone-800">{names || tx.transactionNumber}</p>
                         <p className="text-[11px] text-stone-400">#{tx.transactionNumber}</p>
@@ -301,7 +301,7 @@ export default function CustomersPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedReceipt(tx)}
-                          className="w-8 h-8 rounded-full border border-stone-200 inline-flex items-center justify-center text-stone-600 hover:bg-poci-brown hover:text-white transition"
+                          className="w-8 h-8 rounded-full border border-stone-200 inline-flex items-center justify-center text-stone-600 hover:bg-kopibatin-brown hover:text-white transition"
                         >
                           <Receipt className="w-3.5 h-3.5" />
                         </button>
@@ -375,7 +375,7 @@ export default function CustomersPage() {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-poci-brown text-white font-extrabold"
+              className="px-5 py-2 rounded-xl bg-kopibatin-brown text-white font-extrabold"
             >
               Simpan Pelanggan
             </button>

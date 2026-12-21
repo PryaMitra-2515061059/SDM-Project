@@ -1,7 +1,7 @@
 require('dotenv').config();
 
 const nodeEnv = process.env.NODE_ENV || 'development';
-const jwtSecret = process.env.JWT_SECRET || (nodeEnv === 'production' ? '' : 'kopibatin_esteh_poci_super_secret_jwt_key_2026');
+const jwtSecret = process.env.JWT_SECRET || (nodeEnv === 'production' ? '' : 'kopibatin-dev-only-secret-change-before-production');
 
 if (nodeEnv === 'production' && !jwtSecret) {
   throw new Error('JWT_SECRET wajib dikonfigurasi di environment production.');

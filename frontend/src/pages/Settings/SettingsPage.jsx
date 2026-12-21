@@ -193,7 +193,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-poci-brown hover:bg-poci-brown-dark text-white font-extrabold shadow-sm"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-kopibatin-brown hover:bg-kopibatin-brown-dark text-white font-extrabold shadow-sm"
               >
                 <Save className="w-3.5 h-3.5" />
                 {saving ? 'Menyimpan...' : 'Save'}
@@ -295,7 +295,7 @@ export default function SettingsPage() {
                   </p>
                 </div>
                 <div className="md:col-span-8 flex flex-col sm:flex-row items-start gap-4 max-w-xl">
-                  <div className="w-16 h-16 rounded-2xl bg-poci-cream border border-stone-200 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-16 h-16 rounded-2xl bg-kopibatin-cream border border-stone-200 flex items-center justify-center shrink-0 overflow-hidden">
                     {bizForm.logoUrl ? (
                       <img
                         src={resolveAssetUrl(bizForm.logoUrl)}
@@ -303,19 +303,19 @@ export default function SettingsPage() {
                         className="w-full h-full object-contain"
                       />
                     ) : (
-                      <CupSoda className="w-7 h-7 text-poci-brown" />
+                      <CupSoda className="w-7 h-7 text-kopibatin-brown" />
                     )}
                   </div>
-                  <label className="flex-1 w-full border-2 border-dashed border-stone-200 hover:border-poci-orange rounded-2xl p-5 text-center cursor-pointer transition bg-stone-50/40">
-                    <UploadCloud className="w-6 h-6 text-poci-orange mx-auto mb-1.5" />
-                    <p className="font-bold text-poci-brown">
+                  <label className="flex-1 w-full border-2 border-dashed border-stone-200 hover:border-kopibatin-orange rounded-2xl p-5 text-center cursor-pointer transition bg-stone-50/40">
+                    <UploadCloud className="w-6 h-6 text-kopibatin-orange mx-auto mb-1.5" />
+                    <p className="font-bold text-kopibatin-brown">
                       Klik untuk mengunggah logo baru
                     </p>
                     <p className="text-[11px] text-stone-400 mt-0.5">
                       SVG, PNG, JPG atau WEBP (maks. 4 MB)
                     </p>
                     {logoFile && (
-                      <p className="text-poci-green font-bold mt-1.5">
+                      <p className="text-kopibatin-green font-bold mt-1.5">
                         Dipilih: {logoFile.name}
                       </p>
                     )}
@@ -519,7 +519,7 @@ export default function SettingsPage() {
             />
           </div>
 
-          <div className="p-4 rounded-2xl bg-poci-cream/50 border border-stone-200/70 space-y-3">
+          <div className="p-4 rounded-2xl bg-kopibatin-cream/50 border border-stone-200/70 space-y-3">
             <p className="font-extrabold text-stone-800">Ganti Password (Opsional)</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -553,7 +553,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={savingAccount}
-            className="px-6 py-2.5 rounded-xl bg-poci-brown hover:bg-poci-brown-dark text-white font-extrabold shadow-sm"
+            className="px-6 py-2.5 rounded-xl bg-kopibatin-brown hover:bg-kopibatin-brown-dark text-white font-extrabold shadow-sm"
           >
             {savingAccount ? 'Menyimpan...' : 'Simpan Profil & Password'}
           </button>

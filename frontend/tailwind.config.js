@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        poci: {
+        kopibatin: {
           brown: '#593D32',
           'brown-dark': '#392820',
           'brown-light': '#87533C',

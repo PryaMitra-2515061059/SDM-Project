@@ -207,7 +207,7 @@ export default function PurchasesPage() {
               onClick={() => setTab('purchases')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition ${
                 tab === 'purchases'
-                  ? 'bg-poci-brown text-white'
+                  ? 'bg-kopibatin-brown text-white'
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
@@ -218,7 +218,7 @@ export default function PurchasesPage() {
               onClick={() => setTab('suppliers')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition ${
                 tab === 'suppliers'
-                  ? 'bg-poci-brown text-white'
+                  ? 'bg-kopibatin-brown text-white'
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
@@ -230,7 +230,7 @@ export default function PurchasesPage() {
             <button
               type="button"
               onClick={openCreatePo}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-poci-green hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-kopibatin-green hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition"
             >
               <Plus className="w-4 h-4" />
               Buat PO Baru
@@ -243,7 +243,7 @@ export default function PurchasesPage() {
                 setSupForm({ name: '', contactPerson: '', phone: '', email: '', address: '' });
                 setSupModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-poci-orange hover:bg-poci-orange-dark text-white text-xs font-extrabold shadow-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white text-xs font-extrabold shadow-sm transition"
             >
               <Plus className="w-4 h-4" />
               Tambah Pemasok
@@ -274,11 +274,11 @@ export default function PurchasesPage() {
         <div className="bg-white rounded-2xl p-4 shadow-card border border-stone-100 flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-stone-500">Selesai Diterima</p>
-            <p className="text-2xl font-extrabold text-poci-green mt-1">
+            <p className="text-2xl font-extrabold text-kopibatin-green mt-1">
               {summary.receivedCount || 0}
             </p>
           </div>
-          <CheckCircle2 className="w-6 h-6 text-poci-green" />
+          <CheckCircle2 className="w-6 h-6 text-kopibatin-green" />
         </div>
         <div className="bg-white rounded-2xl p-4 shadow-card border border-stone-100 flex items-center justify-between">
           <div>
@@ -287,7 +287,7 @@ export default function PurchasesPage() {
               {formatRupiah(summary.totalReceivedAmount || 0)}
             </p>
           </div>
-          <Truck className="w-6 h-6 text-poci-orange" />
+          <Truck className="w-6 h-6 text-kopibatin-orange" />
         </div>
       </div>
 
@@ -302,7 +302,7 @@ export default function PurchasesPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Cari No. PO atau nama pemasok..."
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-poci-orange"
+                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-kopibatin-orange"
                 />
               </div>
 
@@ -359,7 +359,7 @@ export default function PurchasesPage() {
                   >
                     <div
                       onClick={() => toggleExpand(po.id)}
-                      className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer hover:bg-poci-cream/25"
+                      className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer hover:bg-kopibatin-cream/25"
                     >
                       <div className="flex items-center gap-3.5">
                         <span className="text-stone-400">
@@ -418,7 +418,7 @@ export default function PurchasesPage() {
                             <button
                               type="button"
                               onClick={() => setConfirmAction({ type: 'receive', item: po })}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-poci-green hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-kopibatin-green hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition"
                             >
                               <PackageCheck className="w-3.5 h-3.5" />
                               Konfirmasi Diterima
@@ -427,7 +427,7 @@ export default function PurchasesPage() {
                               type="button"
                               title="Batalkan PO"
                               onClick={() => setConfirmAction({ type: 'cancel', item: po })}
-                              className="p-2 rounded-xl text-stone-400 hover:text-poci-red hover:bg-poci-red-soft"
+                              className="p-2 rounded-xl text-stone-400 hover:text-kopibatin-red hover:bg-kopibatin-red-soft"
                             >
                               <XCircle className="w-4 h-4" />
                             </button>
@@ -496,7 +496,7 @@ export default function PurchasesPage() {
                 </thead>
                 <tbody className="divide-y divide-stone-100">
                   {suppliers.map((s) => (
-                    <tr key={s.id} className="hover:bg-poci-cream/35">
+                    <tr key={s.id} className="hover:bg-kopibatin-cream/35">
                       <td className="py-3.5 pr-3">
                         <p className="font-extrabold text-stone-800">{s.name}</p>
                         <p className="text-[11px] text-stone-400">{s.code}</p>
@@ -507,7 +507,7 @@ export default function PurchasesPage() {
                       </td>
                       <td className="py-3.5 px-3 text-stone-600 max-w-xs truncate">{s.address}</td>
                       <td className="py-3.5 px-3 font-bold text-stone-700">{s.purchaseCount} PO</td>
-                      <td className="py-3.5 px-3 font-extrabold text-poci-brown">
+                      <td className="py-3.5 px-3 font-extrabold text-kopibatin-brown">
                         {formatRupiah(s.totalSpent)}
                       </td>
                       <td className="py-3.5 pl-3 text-right">
@@ -542,7 +542,7 @@ export default function PurchasesPage() {
                             className={`p-1.5 rounded-lg ${
                               s.purchaseCount > 0
                                 ? 'text-stone-300 cursor-not-allowed'
-                                : 'text-stone-400 hover:text-poci-red hover:bg-poci-red-soft'
+                                : 'text-stone-400 hover:text-kopibatin-red hover:bg-kopibatin-red-soft'
                             }`}
                           >
                             <Trash2 className="w-4 h-4" />
@@ -568,7 +568,7 @@ export default function PurchasesPage() {
           <>
             <div className="mr-auto text-xs">
               <span className="text-stone-500">Total Pembelian: </span>
-              <strong className="text-base text-poci-brown">{formatRupiah(poTotal)}</strong>
+              <strong className="text-base text-kopibatin-brown">{formatRupiah(poTotal)}</strong>
             </div>
             <button
               type="button"
@@ -581,7 +581,7 @@ export default function PurchasesPage() {
               type="submit"
               form="po-form"
               disabled={savingPo}
-              className="px-5 py-2.5 rounded-xl bg-poci-green hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm"
+              className="px-5 py-2.5 rounded-xl bg-kopibatin-green hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm"
             >
               {savingPo ? 'Menyimpan...' : 'Simpan Pembelian'}
             </button>
@@ -636,7 +636,7 @@ export default function PurchasesPage() {
                     ],
                   }))
                 }
-                className="font-bold text-poci-orange-dark hover:underline"
+                className="font-bold text-kopibatin-orange-dark hover:underline"
               >
                 + Tambah Baris Bahan
               </button>
@@ -712,7 +712,7 @@ export default function PurchasesPage() {
                             items: f.items.filter((_, i) => i !== idx),
                           }))
                         }
-                        className="text-stone-400 hover:text-poci-red"
+                        className="text-stone-400 hover:text-kopibatin-red"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -734,7 +734,7 @@ export default function PurchasesPage() {
             />
           </div>
 
-          <label className="inline-flex items-center gap-2 font-bold text-poci-green cursor-pointer pt-1">
+          <label className="inline-flex items-center gap-2 font-bold text-kopibatin-green cursor-pointer pt-1">
             <input
               type="checkbox"
               checked={poForm.receiveImmediately}
@@ -810,7 +810,7 @@ export default function PurchasesPage() {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-poci-brown text-white font-extrabold"
+              className="px-5 py-2 rounded-xl bg-kopibatin-brown text-white font-extrabold"
             >
               Simpan Pemasok
             </button>

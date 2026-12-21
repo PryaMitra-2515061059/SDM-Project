@@ -134,7 +134,7 @@ const updateSettings = asyncHandler(async (req, res) => {
       userId: req.user.id,
       action: 'UPDATE_SETTINGS',
       module: 'SETTINGS',
-      description: 'Memperbarui konfigurasi pengaturan sistem KopiBatin POS.',
+      description: 'Memperbarui konfigurasi pengaturan sistem KopiBatin.',
       ipAddress: req.ip,
     });
 

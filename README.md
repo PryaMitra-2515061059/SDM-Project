@@ -1,8 +1,8 @@
 # Kopi Batin POS
 
-Sistem Informasi Pengelolaan Pelanggan, Penjualan, Transaksi, Produk, Persediaan, dan Laporan Kopi Batin.
+Sistem Informasi Pengelolaan Pelanggan, Penjualan, Transaksi, Produk, Persediaan, Pembelian, dan Laporan Kopi Batin.
 
-Project ini mengikuti struktur arsitektur repository referensi Sistem Informasi Es Teh Poci:
+Project ini dibangun untuk operasional Kopi Batin:
 - Frontend: React + Vite
 - Backend: Node.js + Express REST API
 - Database: PostgreSQL
@@ -31,6 +31,8 @@ Prasyarat: Node.js 20+, PostgreSQL.
    `npm run db:push`
 7. Isi data awal:
    `npm run db:seed`
+
+Jika database sudah pernah diisi dengan katalog lama, jalankan `npm run db:rebrand` satu kali untuk memperbarui nama usaha, menu, kategori, bahan baku, resep, dan data demo menjadi Kopi Batin. Periksa kembali jumlah stok bahan baku karena satuan beberapa bahan telah disesuaikan untuk menu kopi.
 8. Terminal pertama: `npm run dev:backend`
 9. Terminal kedua: `npm run dev:frontend`
 

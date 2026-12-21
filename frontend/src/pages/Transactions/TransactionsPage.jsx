@@ -122,13 +122,13 @@ export default function TransactionsPage() {
                 setPage(1);
               }}
               placeholder="Cari Nomor Transaksi (#TRX-...) atau Pelanggan..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-poci-cream/60 border border-stone-200/80 text-xs font-medium focus:outline-none focus:bg-white focus:border-poci-orange transition"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-kopibatin-cream/60 border border-stone-200/80 text-xs font-medium focus:outline-none focus:bg-white focus:border-kopibatin-orange transition"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <div className="flex items-center gap-1.5 bg-poci-cream/60 px-3 py-2 rounded-xl border border-stone-200/70">
-              <Calendar className="w-3.5 h-3.5 text-poci-brown" />
+            <div className="flex items-center gap-1.5 bg-kopibatin-cream/60 px-3 py-2 rounded-xl border border-stone-200/70">
+              <Calendar className="w-3.5 h-3.5 text-kopibatin-brown" />
               <input
                 type="date"
                 value={startDate}
@@ -224,7 +224,7 @@ export default function TransactionsPage() {
                       .join(', ');
 
                     return (
-                      <tr key={tx.id} className="hover:bg-poci-cream/35 transition">
+                      <tr key={tx.id} className="hover:bg-kopibatin-cream/35 transition">
                         <td className="py-3.5 pr-3">
                           <span className="font-extrabold text-stone-800">
                             #{tx.transactionNumber}
@@ -266,7 +266,7 @@ export default function TransactionsPage() {
                                 Dibatalkan
                               </StatusBadge>
                               {tx.cancelReason && (
-                                <p className="text-[10px] text-poci-red truncate max-w-[130px] mt-0.5">
+                                <p className="text-[10px] text-kopibatin-red truncate max-w-[130px] mt-0.5">
                                   Alasan: {tx.cancelReason}
                                 </p>
                               )}
@@ -279,7 +279,7 @@ export default function TransactionsPage() {
                               type="button"
                               title="Lihat Detail & Cetak Ulang Struk"
                               onClick={() => setSelectedTx(tx)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-poci-cream hover:bg-poci-cream-dark text-poci-brown font-bold text-[11px] whitespace-nowrap transition"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-kopibatin-cream hover:bg-kopibatin-cream-dark text-kopibatin-brown font-bold text-[11px] whitespace-nowrap transition"
                             >
                               <Printer className="w-3.5 h-3.5" />
                               Struk
@@ -293,7 +293,7 @@ export default function TransactionsPage() {
                                   setCancelReason('');
                                   setRestoreStock(true);
                                 }}
-                                className="p-1.5 rounded-xl text-stone-400 hover:text-poci-red hover:bg-poci-red-soft transition"
+                                className="p-1.5 rounded-xl text-stone-400 hover:text-kopibatin-red hover:bg-kopibatin-red-soft transition"
                               >
                                 <Ban className="w-4 h-4" />
                               </button>
@@ -331,7 +331,7 @@ export default function TransactionsPage() {
         maxWidth="max-w-md"
       >
         <form onSubmit={handleConfirmCancel} className="space-y-4 text-xs">
-          <div className="p-3 rounded-2xl bg-poci-red-soft/60 border border-poci-red/20 text-poci-red">
+          <div className="p-3 rounded-2xl bg-kopibatin-red-soft/60 border border-kopibatin-red/20 text-kopibatin-red">
             Total transaksi sebesar{' '}
             <strong>{formatRupiah(cancelTarget?.totalAmount || 0)}</strong> tidak akan dihitung
             dalam laporan pendapatan setelah dibatalkan.
@@ -347,7 +347,7 @@ export default function TransactionsPage() {
               value={cancelReason}
               onChange={(e) => setCancelReason(e.target.value)}
               placeholder="Contoh: Kesalahan input varian pesanan oleh kasir, dibuatkan transaksi baru..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-poci-red"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-kopibatin-red"
             />
           </div>
 
@@ -375,7 +375,7 @@ export default function TransactionsPage() {
             <button
               type="submit"
               disabled={cancelling}
-              className="px-5 py-2 rounded-xl bg-poci-red hover:bg-red-600 text-white font-extrabold"
+              className="px-5 py-2 rounded-xl bg-kopibatin-red hover:bg-red-600 text-white font-extrabold"
             >
               {cancelling ? 'Membatalkan...' : 'Konfirmasi Pembatalan'}
             </button>

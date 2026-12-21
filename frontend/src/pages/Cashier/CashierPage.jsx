@@ -330,7 +330,7 @@ export default function CashierPage() {
         {selectedCustomer ? (
           <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-rose-50/80 border border-rose-200/70">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-poci-orange text-white font-bold text-xs flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-kopibatin-orange text-white font-bold text-xs flex items-center justify-center shrink-0">
                 <User className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -345,7 +345,7 @@ export default function CashierPage() {
             <button
               type="button"
               onClick={() => setSelectedCustomer(null)}
-              className="p-1 rounded-full text-stone-400 hover:text-poci-red hover:bg-white transition"
+              className="p-1 rounded-full text-stone-400 hover:text-kopibatin-red hover:bg-white transition"
             >
               <X className="w-4 h-4" />
             </button>
@@ -354,13 +354,13 @@ export default function CashierPage() {
           <button
             type="button"
             onClick={() => setCustomerModalOpen(true)}
-            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-poci-cream/70 hover:bg-poci-cream border border-stone-200/70 text-xs font-bold text-poci-brown transition"
+            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-kopibatin-cream/70 hover:bg-kopibatin-cream border border-stone-200/70 text-xs font-bold text-kopibatin-brown transition"
           >
             <span className="flex items-center gap-2">
-              <UserPlus className="w-4 h-4 text-poci-orange-dark" />
+              <UserPlus className="w-4 h-4 text-kopibatin-orange-dark" />
               Pilih Pelanggan (Opsional)
             </span>
-            <span className="text-[11px] text-poci-orange-dark">Pilih →</span>
+            <span className="text-[11px] text-kopibatin-orange-dark">Pilih →</span>
           </button>
         )}
 
@@ -368,7 +368,7 @@ export default function CashierPage() {
           <span className="text-xs font-extrabold tracking-wider text-stone-500 uppercase">
             CART PESANAN
           </span>
-          <div className="relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-poci-green-soft text-poci-green text-xs font-extrabold">
+          <div className="relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-kopibatin-green-soft text-kopibatin-green text-xs font-extrabold">
             <ShoppingCart className="w-3.5 h-3.5" />
             <span>{totalItems}</span>
           </div>
@@ -390,7 +390,7 @@ export default function CashierPage() {
               key={item.key}
               className="p-3 rounded-2xl bg-stone-50/90 border border-stone-100 flex items-start gap-2.5"
             >
-              <div className="w-7 h-7 rounded-lg bg-poci-green text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-7 h-7 rounded-lg bg-kopibatin-green text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
                 {item.quantity}
               </div>
               <div className="flex-1 min-w-0">
@@ -401,9 +401,9 @@ export default function CashierPage() {
                   <p className="text-[11px] font-semibold text-stone-500">{item.variantName}</p>
                 )}
                 {item.notes && (
-                  <p className="text-[10px] text-poci-brown italic mt-0.5">“{item.notes}”</p>
+                  <p className="text-[10px] text-kopibatin-brown italic mt-0.5">“{item.notes}”</p>
                 )}
-                <p className="text-xs font-extrabold text-poci-orange-dark mt-1">
+                <p className="text-xs font-extrabold text-kopibatin-orange-dark mt-1">
                   {formatRupiah(item.unitPrice * item.quantity)}
                   <span className="text-[10px] font-normal text-stone-400 ml-1">
                     ({item.quantity} × {formatRupiah(item.unitPrice)})
@@ -428,7 +428,7 @@ export default function CashierPage() {
                 <button
                   type="button"
                   onClick={() => removeCartItem(item.key)}
-                  className="w-7 h-7 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-400 hover:text-poci-red hover:border-poci-red/30"
+                  className="w-7 h-7 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-400 hover:text-kopibatin-red hover:border-kopibatin-red/30"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -439,7 +439,7 @@ export default function CashierPage() {
       </div>
 
       {!stockCheck.valid && (
-        <div className="mx-4 mb-2 p-3 rounded-2xl bg-poci-red-soft border border-poci-red/25 text-[11px] text-poci-red">
+        <div className="mx-4 mb-2 p-3 rounded-2xl bg-kopibatin-red-soft border border-kopibatin-red/25 text-[11px] text-kopibatin-red">
           <p className="font-extrabold flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
             Bahan baku tidak mencukupi:
@@ -475,8 +475,8 @@ export default function CashierPage() {
                   onClick={() => setPaymentMethod(pm.code)}
                   className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold border transition ${
                     active
-                      ? 'bg-poci-brown text-white border-poci-brown shadow-sm'
-                      : 'bg-white text-stone-600 border-stone-200 hover:bg-poci-cream/60'
+                      ? 'bg-kopibatin-brown text-white border-kopibatin-brown shadow-sm'
+                      : 'bg-white text-stone-600 border-stone-200 hover:bg-kopibatin-cream/60'
                   }`}
                 >
                   {pm.code === 'CASH' ? (
@@ -496,7 +496,7 @@ export default function CashierPage() {
             <div className="flex items-center justify-between">
               <label className="text-[11px] font-bold text-stone-600">Uang Diterima (Rp)</label>
               {totalAmount > 0 && !isPaymentSufficient && amountPaid !== '' && (
-                <span className="text-[10px] font-bold text-poci-red">Pembayaran kurang</span>
+                <span className="text-[10px] font-bold text-kopibatin-red">Pembayaran kurang</span>
               )}
             </div>
             <input
@@ -505,7 +505,7 @@ export default function CashierPage() {
               value={amountPaid}
               onChange={(e) => setAmountPaid(e.target.value)}
               placeholder="Masukkan nominal uang tunai..."
-              className="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm font-bold text-stone-800 focus:outline-none focus:border-poci-orange"
+              className="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm font-bold text-stone-800 focus:outline-none focus:border-kopibatin-orange"
             />
             {totalAmount > 0 && (
               <div className="flex flex-wrap gap-1.5">
@@ -514,7 +514,7 @@ export default function CashierPage() {
                     key={nom}
                     type="button"
                     onClick={() => setAmountPaid(String(nom))}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-stone-200 hover:border-poci-orange text-[11px] font-bold text-stone-700 transition"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-stone-200 hover:border-kopibatin-orange text-[11px] font-bold text-stone-700 transition"
                   >
                     {nom === totalAmount ? 'Uang Pas' : formatRupiah(nom)}
                   </button>
@@ -546,7 +546,7 @@ export default function CashierPage() {
           {paymentMethod === 'CASH' && totalAmount > 0 && (
             <div className="flex justify-between text-stone-600">
               <span>Kembalian</span>
-              <span className="font-bold text-poci-green">{formatRupiah(changeAmount)}</span>
+              <span className="font-bold text-kopibatin-green">{formatRupiah(changeAmount)}</span>
             </div>
           )}
           <div className="flex justify-between items-baseline pt-1">
@@ -566,7 +566,7 @@ export default function CashierPage() {
             (paymentMethod === 'CASH' && numericPaid < totalAmount)
           }
           onClick={handleCheckout}
-          className="w-full py-3.5 rounded-2xl bg-poci-orange hover:bg-poci-orange-dark text-white font-extrabold text-sm shadow-md shadow-poci-orange/25 transition disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3.5 rounded-2xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white font-extrabold text-sm shadow-md shadow-kopibatin-orange/25 transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {submitting ? 'Memproses Transaksi...' : 'Checkout & Cetak Struk'}
         </button>
@@ -583,8 +583,8 @@ export default function CashierPage() {
             onClick={() => setSelectedCategory('all')}
             className={`px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition ${
               selectedCategory === 'all'
-                ? 'bg-poci-orange text-white shadow-sm'
-                : 'bg-poci-cream/80 text-stone-600 hover:bg-poci-cream-dark'
+                ? 'bg-kopibatin-orange text-white shadow-sm'
+                : 'bg-kopibatin-cream/80 text-stone-600 hover:bg-kopibatin-cream-dark'
             }`}
           >
             Semua
@@ -598,8 +598,8 @@ export default function CashierPage() {
                 onClick={() => setSelectedCategory(String(cat.id))}
                 className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
                   selectedCategory === String(cat.id)
-                    ? 'bg-poci-orange text-white shadow-sm'
-                    : 'bg-poci-cream/80 text-stone-600 hover:bg-poci-cream-dark'
+                    ? 'bg-kopibatin-orange text-white shadow-sm'
+                    : 'bg-kopibatin-cream/80 text-stone-600 hover:bg-kopibatin-cream-dark'
                 }`}
               >
                 {cat.name}
@@ -614,7 +614,7 @@ export default function CashierPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari menu minuman..."
-            className="w-full pl-9 pr-4 py-2 rounded-full bg-poci-cream/60 border border-stone-200/80 text-xs font-medium focus:outline-none focus:border-poci-orange focus:bg-white transition"
+            className="w-full pl-9 pr-4 py-2 rounded-full bg-kopibatin-cream/60 border border-stone-200/80 text-xs font-medium focus:outline-none focus:border-kopibatin-orange focus:bg-white transition"
           />
         </div>
       </div>
@@ -643,11 +643,11 @@ export default function CashierPage() {
                       isOut
                         ? 'opacity-60 grayscale cursor-not-allowed border-stone-200'
                         : inCartQty > 0
-                        ? 'ring-2 ring-poci-green border-poci-green shadow-md'
+                        ? 'ring-2 ring-kopibatin-green border-kopibatin-green shadow-md'
                         : 'border-stone-100 hover:-translate-y-0.5 hover:shadow-md'
                     }`}
                   >
-                    <div className="relative aspect-square w-full bg-gradient-to-br from-poci-orange/20 to-poci-brown/20 overflow-hidden">
+                    <div className="relative aspect-square w-full bg-gradient-to-br from-kopibatin-orange/20 to-kopibatin-brown/20 overflow-hidden">
                       {product.imageUrl ? (
                         <img
                           src={resolveAssetUrl(product.imageUrl)}
@@ -655,7 +655,7 @@ export default function CashierPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-poci-brown text-white">
+                        <div className="w-full h-full flex items-center justify-center bg-kopibatin-brown text-white">
                           <CupSoda className="w-12 h-12 opacity-60" />
                         </div>
                       )}
@@ -672,7 +672,7 @@ export default function CashierPage() {
                             <span
                               className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
                                 isOut
-                                  ? 'bg-poci-red text-white'
+                                  ? 'bg-kopibatin-red text-white'
                                   : product.maxProducible <= 10
                                   ? 'bg-amber-500/90 text-white'
                                   : 'bg-black/45 text-white/90'
@@ -700,7 +700,7 @@ export default function CashierPage() {
                             <button
                               type="button"
                               onClick={(e) => removeProductFromTile(e, product.id)}
-                              className="w-7 h-7 rounded-full bg-sky-600 hover:bg-poci-red text-white flex items-center justify-center shadow"
+                              className="w-7 h-7 rounded-full bg-sky-600 hover:bg-kopibatin-red text-white flex items-center justify-center shadow"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -722,10 +722,10 @@ export default function CashierPage() {
         <button
           type="button"
           onClick={() => setMobileCartOpen(true)}
-          className="w-full py-3.5 px-5 rounded-2xl bg-poci-brown hover:bg-poci-brown-dark text-white shadow-elevated flex items-center justify-between font-extrabold text-sm transition"
+          className="w-full py-3.5 px-5 rounded-2xl bg-kopibatin-brown hover:bg-kopibatin-brown-dark text-white shadow-elevated flex items-center justify-between font-extrabold text-sm transition"
         >
           <span className="flex items-center gap-2.5">
-            <ShoppingCart className="w-5 h-5 text-poci-orange" />
+            <ShoppingCart className="w-5 h-5 text-kopibatin-orange" />
             Keranjang ({totalItems} item)
           </span>
           <span>{formatRupiah(totalAmount)} →</span>
@@ -739,9 +739,9 @@ export default function CashierPage() {
           }}
           className="xl:hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-[1px] flex justify-end"
         >
-          <div className="w-full max-w-md bg-poci-cream h-full p-3 flex flex-col min-h-0">
+          <div className="w-full max-w-md bg-kopibatin-cream h-full p-3 flex flex-col min-h-0">
             <div className="shrink-0 flex items-center justify-between px-2 pb-2">
-              <span className="font-extrabold text-sm text-poci-brown">Detail Pesanan</span>
+              <span className="font-extrabold text-sm text-kopibatin-brown">Detail Pesanan</span>
               <button
                 type="button"
                 onClick={() => setMobileCartOpen(false)}
@@ -774,7 +774,7 @@ export default function CashierPage() {
             <button
               type="button"
               onClick={handleConfirmVariantModal}
-              className="px-5 py-2.5 rounded-xl bg-poci-orange hover:bg-poci-orange-dark text-white text-xs font-extrabold shadow-sm"
+              className="px-5 py-2.5 rounded-xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white text-xs font-extrabold shadow-sm"
             >
               + Tambah ke Keranjang
             </button>
@@ -798,7 +798,7 @@ export default function CashierPage() {
                         onClick={() => setPickedVariantId(v.id)}
                         className={`flex items-center justify-between p-3 rounded-2xl border text-left transition ${
                           selected
-                            ? 'border-poci-orange bg-poci-orange-soft/60 text-stone-900'
+                            ? 'border-kopibatin-orange bg-kopibatin-orange-soft/60 text-stone-900'
                             : 'border-stone-200 hover:bg-stone-50 text-stone-700'
                         }`}
                       >
@@ -806,7 +806,7 @@ export default function CashierPage() {
                           <div
                             className={`w-5 h-5 rounded-full flex items-center justify-center border ${
                               selected
-                                ? 'bg-poci-orange border-poci-orange text-white'
+                                ? 'bg-kopibatin-orange border-kopibatin-orange text-white'
                                 : 'border-stone-300'
                             }`}
                           >
@@ -814,7 +814,7 @@ export default function CashierPage() {
                           </div>
                           <span className="text-xs font-bold">{v.name}</span>
                         </div>
-                        <span className="text-xs font-extrabold text-poci-brown">
+                        <span className="text-xs font-extrabold text-kopibatin-brown">
                           {formatRupiah(price)}
                         </span>
                       </button>
@@ -826,7 +826,7 @@ export default function CashierPage() {
 
             <div>
               <label className="block text-xs font-bold text-stone-700 mb-2">Jumlah Cup</label>
-              <div className="inline-flex items-center gap-3 bg-poci-cream px-3 py-1.5 rounded-2xl">
+              <div className="inline-flex items-center gap-3 bg-kopibatin-cream px-3 py-1.5 rounded-2xl">
                 <button
                   type="button"
                   onClick={() => setPickedQty((q) => Math.max(1, q - 1))}
@@ -847,7 +847,7 @@ export default function CashierPage() {
 
             <div>
               <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                <MessageSquare className="w-3.5 h-3.5 text-poci-orange" />
+                <MessageSquare className="w-3.5 h-3.5 text-kopibatin-orange" />
                 Catatan Pesanan (Opsional)
               </label>
               <div className="flex flex-wrap gap-1.5 mb-2">
@@ -860,7 +860,7 @@ export default function CashierPage() {
                         prev.includes(chip) ? prev : prev ? `${prev}, ${chip}` : chip
                       )
                     }
-                    className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-poci-cream text-[11px] font-semibold text-stone-700"
+                    className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-kopibatin-cream text-[11px] font-semibold text-stone-700"
                   >
                     + {chip}
                   </button>
@@ -871,7 +871,7 @@ export default function CashierPage() {
                 value={pickedNotes}
                 onChange={(e) => setPickedNotes(e.target.value)}
                 placeholder="Contoh: Less Ice, Gula terpisah..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-poci-orange"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-kopibatin-orange"
               />
             </div>
           </div>
@@ -927,7 +927,7 @@ export default function CashierPage() {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-poci-brown text-white text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-kopibatin-brown text-white text-xs font-bold"
               >
                 Simpan & Pilih
               </button>
@@ -941,12 +941,12 @@ export default function CashierPage() {
                 value={customerSearch}
                 onChange={(e) => setCustomerSearch(e.target.value)}
                 placeholder="Cari nama atau nomor HP..."
-                className="flex-1 px-3.5 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-poci-orange"
+                className="flex-1 px-3.5 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-kopibatin-orange"
               />
               <button
                 type="button"
                 onClick={() => setNewCustomerMode(true)}
-                className="px-3 py-2 rounded-xl bg-poci-orange text-white text-xs font-bold shrink-0"
+                className="px-3 py-2 rounded-xl bg-kopibatin-orange text-white text-xs font-bold shrink-0"
               >
                 + Baru
               </button>
@@ -967,13 +967,13 @@ export default function CashierPage() {
                       setSelectedCustomer(c);
                       setCustomerModalOpen(false);
                     }}
-                    className="w-full py-2.5 px-2 flex items-center justify-between hover:bg-poci-cream/60 rounded-xl text-left transition"
+                    className="w-full py-2.5 px-2 flex items-center justify-between hover:bg-kopibatin-cream/60 rounded-xl text-left transition"
                   >
                     <div>
                       <p className="text-xs font-bold text-stone-800">{c.name}</p>
                       <p className="text-[11px] text-stone-400">{c.phone || '-'}</p>
                     </div>
-                    <span className="text-[11px] font-bold text-poci-orange-dark">Pilih</span>
+                    <span className="text-[11px] font-bold text-kopibatin-orange-dark">Pilih</span>
                   </button>
                 ))}
             </div>

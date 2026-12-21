@@ -22,7 +22,7 @@ function calculateUnitRecipeRequirements(product, selectedVariant = null) {
       variantHasCustomCup &&
       r.variantId === null &&
       (r.ingredient?.code === 'ING-005' ||
-        (r.ingredient?.name || '').toLowerCase().includes('cup poci regular'))
+        (r.ingredient?.name || '').toLowerCase().includes('cup regular'))
     ) {
       continue;
     }

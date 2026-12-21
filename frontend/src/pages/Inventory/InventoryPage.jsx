@@ -200,7 +200,7 @@ export default function InventoryPage() {
             <button
               type="button"
               onClick={() => setActiveView(activeView === 'stock' ? 'movements' : 'stock')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-200 hover:bg-poci-cream text-xs font-bold text-stone-700 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-200 hover:bg-kopibatin-cream text-xs font-bold text-stone-700 transition"
             >
               <History className="w-3.5 h-3.5" />
               {activeView === 'stock' ? 'Riwayat Pergerakan' : '← Kembali ke Daftar Stok'}
@@ -209,7 +209,7 @@ export default function InventoryPage() {
             <button
               type="button"
               onClick={() => openMovementModal(null, 'IN')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-900 hover:bg-poci-brown text-white text-xs font-extrabold shadow-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-900 hover:bg-kopibatin-brown text-white text-xs font-extrabold shadow-sm transition"
             >
               Catat Stok Masuk/Keluar
             </button>
@@ -228,7 +228,7 @@ export default function InventoryPage() {
                 });
                 setIngModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-poci-orange hover:bg-poci-orange-dark text-white text-xs font-extrabold shadow-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white text-xs font-extrabold shadow-sm transition"
             >
               <Plus className="w-3.5 h-3.5" />
               Bahan Baru
@@ -237,8 +237,8 @@ export default function InventoryPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-2xl p-4 bg-[#EAF6EE] border border-poci-green/15">
-            <p className="text-xs font-bold text-poci-green">Nilai Persediaan Bahan</p>
+          <div className="rounded-2xl p-4 bg-[#EAF6EE] border border-kopibatin-green/15">
+            <p className="text-xs font-bold text-kopibatin-green">Nilai Persediaan Bahan</p>
             <p className="text-2xl font-extrabold text-stone-900 mt-1">
               {formatRupiah(meta.totalInventoryValue || 0)}
             </p>
@@ -249,9 +249,9 @@ export default function InventoryPage() {
               {meta.totalIngredients || ingredients.length} bahan baku
             </p>
           </div>
-          <div className="rounded-2xl p-4 bg-[#FDECEC] border border-poci-red/20">
-            <p className="text-xs font-bold text-poci-red">Stok Perlu Restock</p>
-            <p className="text-2xl font-extrabold text-poci-red mt-1">
+          <div className="rounded-2xl p-4 bg-[#FDECEC] border border-kopibatin-red/20">
+            <p className="text-xs font-bold text-kopibatin-red">Stok Perlu Restock</p>
+            <p className="text-2xl font-extrabold text-kopibatin-red mt-1">
               {meta.lowStockCount || lowStockItems.length} bahan baku
             </p>
           </div>
@@ -263,7 +263,7 @@ export default function InventoryPage() {
               <div className="rounded-2xl border border-amber-200/80 bg-amber-50/35 overflow-hidden">
                 <div className="px-4 py-2.5 bg-amber-100/50 border-b border-amber-200/60 flex items-center justify-between text-xs font-bold text-amber-900">
                   <span className="flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-poci-red" />
+                    <AlertTriangle className="w-4 h-4 text-kopibatin-red" />
                     Peringatan Bahan Baku Hampir Habis / Di Bawah Minimum
                   </span>
                   <span>Segera Lakukan Restock</span>
@@ -287,7 +287,7 @@ export default function InventoryPage() {
                         <button
                           type="button"
                           onClick={() => openMovementModal(ing, 'IN')}
-                          className="text-poci-brown font-extrabold hover:underline"
+                          className="text-kopibatin-brown font-extrabold hover:underline"
                         >
                           + Tambah Stok
                         </button>
@@ -340,11 +340,11 @@ export default function InventoryPage() {
                 </div>
                 <div className="flex items-center gap-4 mt-2 text-[11px] font-semibold text-stone-600">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-poci-green" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-kopibatin-green" />
                     Stok Aman
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-poci-red" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-kopibatin-red" />
                     Stok Menipis / Habis
                   </span>
                 </div>
@@ -359,7 +359,7 @@ export default function InventoryPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Cari nama atau kode bahan..."
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-poci-orange"
+                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-kopibatin-orange"
                 />
               </div>
             </div>
@@ -381,7 +381,7 @@ export default function InventoryPage() {
                   </thead>
                   <tbody className="divide-y divide-stone-100 text-xs">
                     {ingredients.map((ing) => (
-                      <tr key={ing.id} className="hover:bg-poci-cream/35 transition">
+                      <tr key={ing.id} className="hover:bg-kopibatin-cream/35 transition">
                         <td className="py-3.5 pr-3">
                           <p className="font-bold text-stone-800 underline decoration-stone-200">
                             {ing.name}
@@ -420,7 +420,7 @@ export default function InventoryPage() {
                               type="button"
                               title="Stok Masuk"
                               onClick={() => openMovementModal(ing, 'IN')}
-                              className="p-1.5 rounded-lg text-poci-green hover:bg-poci-green-soft"
+                              className="p-1.5 rounded-lg text-kopibatin-green hover:bg-kopibatin-green-soft"
                             >
                               <ArrowDownCircle className="w-4 h-4" />
                             </button>
@@ -428,7 +428,7 @@ export default function InventoryPage() {
                               type="button"
                               title="Stok Keluar"
                               onClick={() => openMovementModal(ing, 'OUT')}
-                              className="p-1.5 rounded-lg text-poci-orange-dark hover:bg-poci-orange-soft"
+                              className="p-1.5 rounded-lg text-kopibatin-orange-dark hover:bg-kopibatin-orange-soft"
                             >
                               <ArrowUpCircle className="w-4 h-4" />
                             </button>
@@ -464,7 +464,7 @@ export default function InventoryPage() {
                                 type="button"
                                 title="Hapus Bahan Baku"
                                 onClick={() => setDeleteTarget(ing)}
-                                className="p-1.5 rounded-lg text-stone-400 hover:text-poci-red hover:bg-poci-red-soft"
+                                className="p-1.5 rounded-lg text-stone-400 hover:text-kopibatin-red hover:bg-kopibatin-red-soft"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -519,7 +519,7 @@ export default function InventoryPage() {
                     {movements.map((m) => {
                       const isPositive = Number(m.quantity) >= 0;
                       return (
-                        <tr key={m.id} className="hover:bg-poci-cream/30">
+                        <tr key={m.id} className="hover:bg-kopibatin-cream/30">
                           <td className="py-3 pr-3 text-stone-500">
                             {formatDate(m.createdAt, true)}
                           </td>
@@ -533,7 +533,7 @@ export default function InventoryPage() {
                           </td>
                           <td
                             className={`py-3 px-3 font-extrabold ${
-                              isPositive ? 'text-poci-green' : 'text-poci-red'
+                              isPositive ? 'text-kopibatin-green' : 'text-kopibatin-red'
                             }`}
                           >
                             {isPositive ? '+' : ''}
@@ -570,7 +570,7 @@ export default function InventoryPage() {
               required
               value={ingForm.name}
               onChange={(e) => setIngForm((f) => ({ ...f, name: e.target.value }))}
-              placeholder="Contoh: Biang Teh Poci Melati"
+              placeholder="Contoh: Biji Kopi Arabika"
               className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200"
             />
           </div>
@@ -641,7 +641,7 @@ export default function InventoryPage() {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-poci-brown text-white font-extrabold"
+              className="px-5 py-2 rounded-xl bg-kopibatin-brown text-white font-extrabold"
             >
               Simpan
             </button>
@@ -687,7 +687,7 @@ export default function InventoryPage() {
                   onClick={() => setMoveForm((f) => ({ ...f, movementType: t.id }))}
                   className={`py-2 rounded-xl font-bold border transition ${
                     moveForm.movementType === t.id
-                      ? 'bg-poci-brown text-white border-poci-brown'
+                      ? 'bg-kopibatin-brown text-white border-kopibatin-brown'
                       : 'bg-white text-stone-600 border-stone-200'
                   }`}
                 >
@@ -754,7 +754,7 @@ export default function InventoryPage() {
             <button
               type="submit"
               disabled={savingMove}
-              className="px-5 py-2 rounded-xl bg-poci-orange hover:bg-poci-orange-dark text-white font-extrabold"
+              className="px-5 py-2 rounded-xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white font-extrabold"
             >
               {savingMove ? 'Menyimpan...' : 'Simpan Perubahan'}
             </button>

@@ -190,7 +190,7 @@ export default function MainLayout() {
     visibleNav.find((i) => location.pathname.startsWith(i.path)) || visibleNav[0];
 
   return (
-    <div className="min-h-screen bg-poci-cream flex text-stone-800">
+    <div className="min-h-screen bg-kopibatin-cream flex text-stone-800">
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
@@ -199,11 +199,11 @@ export default function MainLayout() {
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen bg-poci-brown text-white flex flex-col transition-all duration-200 shadow-xl lg:shadow-none ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen bg-white text-stone-700 border-r border-[#EAE5DD] flex flex-col transition-all duration-200 shadow-xl lg:shadow-none ${
           collapsed ? 'lg:w-20' : 'lg:w-64'
         } w-64 ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
-        <div className="h-14 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-[#EEE9E2] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             {settings?.logoUrl ? (
               <img
@@ -212,16 +212,16 @@ export default function MainLayout() {
                 className="w-9 h-9 rounded-xl object-cover bg-white p-0.5 shrink-0"
               />
             ) : (
-              <div className="w-9 h-9 rounded-xl bg-poci-orange flex items-center justify-center text-white font-extrabold shadow-sm shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-kopibatin-orange flex items-center justify-center text-white font-extrabold shadow-sm shrink-0">
                 <CupSoda className="w-5 h-5" />
               </div>
             )}
             {!collapsed && (
               <div className="min-w-0">
                 <h1 className="font-extrabold text-base tracking-tight leading-none truncate">
-                  Poci<span className="text-poci-orange">POS</span>
+                  Kopi<span className="text-kopibatin-orange">Batin</span>
                 </h1>
-                <p className="text-[11px] text-amber-100/70 truncate mt-0.5">
+                <p className="text-[11px] text-stone-400 truncate mt-0.5">
                   {settings?.businessName || 'Kopi Batin'}
                 </p>
               </div>
@@ -231,7 +231,7 @@ export default function MainLayout() {
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10"
+            className="lg:hidden p-1.5 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-100"
           >
             <X className="w-5 h-5" />
           </button>
@@ -240,7 +240,7 @@ export default function MainLayout() {
             type="button"
             onClick={() => setCollapsed((c) => !c)}
             title={collapsed ? 'Perluas sidebar' : 'Ciutkan sidebar'}
-            className="hidden lg:flex w-7 h-7 rounded-lg items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition"
+            className="hidden lg:flex w-7 h-7 rounded-lg items-center justify-center text-stone-400 hover:text-stone-800 hover:bg-stone-100 transition"
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
@@ -260,8 +260,8 @@ export default function MainLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-semibold transition-all ${
                     isActive
-                      ? 'bg-poci-orange text-white shadow-md shadow-black/15'
-                      : 'text-amber-50/80 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#F1EDE6] text-[#49382D] shadow-none'
+                      : 'text-stone-500 hover:bg-[#F7F5F1] hover:text-[#49382D]'
                   } ${collapsed ? 'lg:justify-center lg:px-0' : ''}`
                 }
               >
@@ -270,7 +270,7 @@ export default function MainLayout() {
                 {!collapsed &&
                   item.path === '/inventory' &&
                   lowStockAlerts.length > 0 && (
-                    <span className="ml-auto px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-poci-red text-white">
+                    <span className="ml-auto px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-kopibatin-red text-white">
                       {lowStockAlerts.length}
                     </span>
                   )}
@@ -279,23 +279,23 @@ export default function MainLayout() {
           })}
         </nav>
 
-        <div className="p-3 border-t border-white/10 shrink-0">
+        <div className="p-3 border-t border-[#EEE9E2] shrink-0">
           {!collapsed && (
-            <div className="px-3 py-2.5 mb-2 rounded-xl bg-black/15 flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-poci-orange/90 text-white font-bold text-xs flex items-center justify-center shrink-0">
+            <div className="px-3 py-2.5 mb-2 rounded-xl bg-[#F7F5F1] flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-[#E9E1D6] text-[#49382D] font-bold text-xs flex items-center justify-center shrink-0">
                 {getInitials(user?.fullName)}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-white truncate">{user?.fullName}</p>
-                <p className="text-[10px] text-amber-200/80 truncate">{user?.roleDisplayName}</p>
+                <p className="text-xs font-bold text-stone-800 truncate">{user?.fullName}</p>
+                <p className="text-[10px] text-stone-400 truncate">{user?.roleDisplayName}</p>
               </div>
             </div>
           )}
           <button
             type="button"
             onClick={handleLogout}
-            title="Keluar dari KopiBatin POS"
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-rose-200 hover:bg-poci-red hover:text-white transition ${
+            title="Keluar dari Kopi Batin"
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-stone-500 hover:bg-rose-50 hover:text-rose-700 transition ${
               collapsed ? 'lg:justify-center lg:px-0' : ''
             }`}
           >
@@ -306,18 +306,18 @@ export default function MainLayout() {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 h-16 bg-white/85 backdrop-blur-md border-b border-stone-200/70 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#EAE5DD] px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-poci-brown hover:bg-poci-cream transition"
+              className="lg:hidden p-2 rounded-xl text-kopibatin-brown hover:bg-kopibatin-cream transition"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
               <h2 className="text-base sm:text-lg font-extrabold text-stone-800 truncate">
-                {activeItem?.label || 'KopiBatin POS'}
+                {activeItem?.label || 'Kopi Batin'}
               </h2>
               <p className="text-[11px] text-stone-400 hidden sm:block truncate">
                 {settings?.outletName || 'Outlet Utama Kopi Batin'}
@@ -331,11 +331,11 @@ export default function MainLayout() {
                 <button
                   type="button"
                   onClick={() => setNotifOpen((o) => !o)}
-                  className="relative w-10 h-10 rounded-full bg-poci-cream hover:bg-poci-cream-dark flex items-center justify-center text-poci-brown transition"
+                  className="relative w-10 h-10 rounded-full bg-kopibatin-cream hover:bg-kopibatin-cream-dark flex items-center justify-center text-kopibatin-brown transition"
                 >
                   <Bell className="w-4 h-4" />
                   {lowStockAlerts.length > 0 && (
-                    <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-poci-red ring-2 ring-white" />
+                    <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-kopibatin-red ring-2 ring-white" />
                   )}
                 </button>
 
@@ -345,7 +345,7 @@ export default function MainLayout() {
                       <span className="text-xs font-bold text-stone-800">
                         Peringatan Stok Minimum
                       </span>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-poci-red-soft text-poci-red">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-kopibatin-red-soft text-kopibatin-red">
                         {lowStockAlerts.length} item
                       </span>
                     </div>
@@ -358,7 +358,7 @@ export default function MainLayout() {
                         {lowStockAlerts.map((ing) => (
                           <div key={ing.id} className="py-2.5 flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2 min-w-0">
-                              <AlertTriangle className="w-4 h-4 text-poci-red shrink-0" />
+                              <AlertTriangle className="w-4 h-4 text-kopibatin-red shrink-0" />
                               <div className="min-w-0">
                                 <p className="text-xs font-semibold text-stone-800 truncate">
                                   {ing.name}
@@ -368,7 +368,7 @@ export default function MainLayout() {
                                 </p>
                               </div>
                             </div>
-                            <span className="text-xs font-bold text-poci-red shrink-0">
+                            <span className="text-xs font-bold text-kopibatin-red shrink-0">
                               {ing.currentStock} {ing.unit}
                             </span>
                           </div>
@@ -381,7 +381,7 @@ export default function MainLayout() {
                         setNotifOpen(false);
                         navigate('/inventory');
                       }}
-                      className="mt-2 w-full py-2 rounded-xl bg-poci-cream hover:bg-poci-cream-dark text-poci-brown text-xs font-bold transition"
+                      className="mt-2 w-full py-2 rounded-xl bg-kopibatin-cream hover:bg-kopibatin-cream-dark text-kopibatin-brown text-xs font-bold transition"
                     >
                       Kelola Persediaan →
                     </button>
@@ -393,14 +393,14 @@ export default function MainLayout() {
             <button
               type="button"
               onClick={() => navigate('/settings')}
-              className="flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-full bg-poci-cream/80 hover:bg-poci-cream-dark border border-stone-200/60 transition"
+              className="flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-full bg-kopibatin-cream/80 hover:bg-kopibatin-cream-dark border border-stone-200/60 transition"
             >
-              <div className="w-8 h-8 rounded-full bg-poci-brown text-white text-xs font-bold flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-kopibatin-brown text-white text-xs font-bold flex items-center justify-center">
                 {getInitials(user?.fullName)}
               </div>
               <div className="hidden sm:block text-left">
                 <p className="text-xs font-bold text-stone-800 leading-tight">{user?.fullName}</p>
-                <p className="text-[10px] font-semibold text-poci-orange-dark leading-tight">
+                <p className="text-[10px] font-semibold text-kopibatin-orange-dark leading-tight">
                   {user?.roleDisplayName}
                 </p>
               </div>
@@ -412,7 +412,7 @@ export default function MainLayout() {
           <Suspense
             fallback={
               <div className="flex items-center justify-center py-24">
-                <div className="w-8 h-8 border-4 border-poci-orange border-t-poci-brown rounded-full animate-spin" />
+                <div className="w-8 h-8 border-4 border-kopibatin-orange border-t-kopibatin-brown rounded-full animate-spin" />
               </div>
             }
           >

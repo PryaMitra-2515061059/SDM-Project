@@ -4,7 +4,7 @@ export async function exportReportToExcel(reportData, activeTab, dateFilter) {
   const XLSX = await import('xlsx');
   const wb = XLSX.utils.book_new();
   const summaryRows = [
-    ['LAPORAN OPERASIONAL POCIPOS'],
+    ['LAPORAN OPERASIONAL KOPI BATIN POS'],
     ['Usaha', reportData.businessName || 'Kopi Batin'],
     ['Outlet', reportData.outletName || 'Outlet Utama'],
     ['Periode', `${dateFilter.startDate} s/d ${dateFilter.endDate}`],

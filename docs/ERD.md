@@ -1,4 +1,4 @@
-# ENTITY RELATIONSHIP DIAGRAM (ERD) — POCIPOS
+# ENTITY RELATIONSHIP DIAGRAM (ERD) — KOPI BATIN POS
 
 Database menggunakan **PostgreSQL** yang dikelola dengan **Prisma ORM** (`backend/prisma/schema.prisma`).
 

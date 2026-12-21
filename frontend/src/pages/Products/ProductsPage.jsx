@@ -25,16 +25,16 @@ import {
 import { useToast } from '../../hooks/useToast';
 
 const PRESET_DRINK_SVGS = [
-  { label: 'Teh Original', url: '/drinks/original-tea.svg' },
-  { label: 'Teh Tawar', url: '/drinks/plain-tea.svg' },
-  { label: 'Milk Tea', url: '/drinks/milk-tea.svg' },
-  { label: 'Matcha', url: '/drinks/matcha-tea.svg' },
-  { label: 'Cincau Susu', url: '/drinks/cincau-milk.svg' },
-  { label: 'Lemon Tea', url: '/drinks/lemon-tea.svg' },
-  { label: 'Lychee Tea', url: '/drinks/lychee-tea.svg' },
-  { label: 'Yakult Leci', url: '/drinks/yakult-tea.svg' },
-  { label: 'Yakult Lemon', url: '/drinks/lemon-yakult.svg' },
-  { label: 'Topping Jelly', url: '/drinks/jelly-topping.svg' },
+  { label: 'Kopi Tubruk', url: '/drinks/kopi-tubruk.svg' },
+  { label: 'Iced Americano', url: '/drinks/iced-americano.svg' },
+  { label: 'Cafe Latte', url: '/drinks/cafe-latte.svg' },
+  { label: 'Cappuccino', url: '/drinks/cappuccino.svg' },
+  { label: 'Kopi Susu Gula Aren', url: '/drinks/kopi-susu-gula-aren.svg' },
+  { label: 'Mocha Latte', url: '/drinks/mocha-latte.svg' },
+  { label: 'Caramel Macchiato', url: '/drinks/caramel-macchiato.svg' },
+  { label: 'Matcha Latte', url: '/drinks/matcha-latte.svg' },
+  { label: 'Chocolate Cream', url: '/drinks/chocolate-cream.svg' },
+  { label: 'Extra Shot Espresso', url: '/drinks/extra-shot.svg' },
 ];
 
 export default function ProductsPage() {
@@ -66,7 +66,7 @@ export default function ProductsPage() {
     costPrice: '',
     sellingPrice: '',
     description: '',
-    imageUrl: '/drinks/original-tea.svg',
+    imageUrl: '/drinks/kopi-tubruk.svg',
     isAvailable: true,
     variants: [],
   });
@@ -140,7 +140,7 @@ export default function ProductsPage() {
       costPrice: '',
       sellingPrice: '',
       description: '',
-      imageUrl: '/drinks/original-tea.svg',
+      imageUrl: '/drinks/kopi-tubruk.svg',
       isAvailable: true,
       variants: [
         { name: 'Regular (16 oz)', priceAdjustment: 0, costAdjustment: 0, recipeMultiplier: 1 },
@@ -159,7 +159,7 @@ export default function ProductsPage() {
       costPrice: prod.costPrice,
       sellingPrice: prod.sellingPrice,
       description: prod.description || '',
-      imageUrl: prod.imageUrl || '/drinks/original-tea.svg',
+      imageUrl: prod.imageUrl || '/drinks/kopi-tubruk.svg',
       isAvailable: prod.isAvailable,
       variants: (prod.variants || []).map((v) => ({
         id: v.id,
@@ -335,8 +335,8 @@ export default function ProductsPage() {
               onClick={() => setActiveTab('products')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
                 activeTab === 'products'
-                  ? 'bg-poci-brown text-white shadow-sm'
-                  : 'bg-poci-cream text-stone-600 hover:bg-poci-cream-dark'
+                  ? 'bg-kopibatin-brown text-white shadow-sm'
+                  : 'bg-kopibatin-cream text-stone-600 hover:bg-kopibatin-cream-dark'
               }`}
             >
               <CupSoda className="w-4 h-4 shrink-0" />
@@ -347,8 +347,8 @@ export default function ProductsPage() {
               onClick={() => setActiveTab('categories')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
                 activeTab === 'categories'
-                  ? 'bg-poci-brown text-white shadow-sm'
-                  : 'bg-poci-cream text-stone-600 hover:bg-poci-cream-dark'
+                  ? 'bg-kopibatin-brown text-white shadow-sm'
+                  : 'bg-kopibatin-cream text-stone-600 hover:bg-kopibatin-cream-dark'
               }`}
             >
               <FolderKanban className="w-4 h-4 shrink-0" />
@@ -368,7 +368,7 @@ export default function ProductsPage() {
                     setPage(1);
                   }}
                   placeholder="Cari produk / SKU..."
-                  className="pl-8 pr-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-poci-orange"
+                  className="pl-8 pr-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-kopibatin-orange"
                 />
               </div>
 
@@ -426,7 +426,7 @@ export default function ProductsPage() {
               <button
                 type="button"
                 onClick={openCreateProduct}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-poci-orange hover:bg-poci-orange-dark text-white text-xs font-extrabold shadow-sm transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white text-xs font-extrabold shadow-sm transition"
               >
                 <Plus className="w-4 h-4" />
                 Tambah Produk
@@ -440,7 +440,7 @@ export default function ProductsPage() {
                 setCategoryForm({ name: '', description: '' });
                 setCategoryModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-poci-orange hover:bg-poci-orange-dark text-white text-xs font-extrabold shadow-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white text-xs font-extrabold shadow-sm transition"
             >
               <Plus className="w-4 h-4" />
               Tambah Kategori
@@ -483,9 +483,9 @@ export default function ProductsPage() {
                       const b = badgeMap[prod.stockStatus] || badgeMap.IN_STOCK;
 
                       return (
-                        <tr key={prod.id} className="hover:bg-poci-cream/35 transition">
+                        <tr key={prod.id} className="hover:bg-kopibatin-cream/35 transition">
                           <td className="py-3 pr-3">
-                            <div className="w-11 h-11 rounded-xl overflow-hidden bg-poci-cream border border-stone-200/60 flex items-center justify-center">
+                            <div className="w-11 h-11 rounded-xl overflow-hidden bg-kopibatin-cream border border-stone-200/60 flex items-center justify-center">
                               {prod.imageUrl ? (
                                 <img
                                   src={resolveAssetUrl(prod.imageUrl)}
@@ -493,7 +493,7 @@ export default function ProductsPage() {
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <CupSoda className="w-5 h-5 text-poci-brown" />
+                                <CupSoda className="w-5 h-5 text-kopibatin-brown" />
                               )}
                             </div>
                           </td>
@@ -522,7 +522,7 @@ export default function ProductsPage() {
                             <button
                               type="button"
                               onClick={() => openRecipeModal(prod)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-poci-orange-soft hover:bg-poci-orange hover:text-white text-poci-orange-dark font-bold text-[11px] whitespace-nowrap transition"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-kopibatin-orange-soft hover:bg-kopibatin-orange hover:text-white text-kopibatin-orange-dark font-bold text-[11px] whitespace-nowrap transition"
                             >
                               <FlaskConical className="w-3.5 h-3.5" />
                               {prod.recipes?.length || 0} Bahan
@@ -534,7 +534,7 @@ export default function ProductsPage() {
                                 type="button"
                                 title="Edit Produk"
                                 onClick={() => openEditProduct(prod)}
-                                className="p-2 rounded-lg text-stone-500 hover:text-poci-brown hover:bg-stone-100 transition"
+                                className="p-2 rounded-lg text-stone-500 hover:text-kopibatin-brown hover:bg-stone-100 transition"
                               >
                                 <Edit3 className="w-4 h-4" />
                               </button>
@@ -568,7 +568,7 @@ export default function ProductsPage() {
                                 className={`p-2 rounded-lg transition ${
                                   prod.hasTransactions
                                     ? 'text-stone-300 cursor-not-allowed'
-                                    : 'text-stone-400 hover:text-poci-red hover:bg-poci-red-soft'
+                                    : 'text-stone-400 hover:text-kopibatin-red hover:bg-kopibatin-red-soft'
                                 }`}
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -590,14 +590,14 @@ export default function ProductsPage() {
             {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="p-4 rounded-2xl border border-stone-200/80 bg-poci-cream/30 flex items-start justify-between gap-3"
+                className="p-4 rounded-2xl border border-stone-200/80 bg-kopibatin-cream/30 flex items-start justify-between gap-3"
               >
                 <div>
                   <h4 className="font-extrabold text-sm text-stone-800">{cat.name}</h4>
                   <p className="text-xs text-stone-500 mt-0.5">
                     {cat.description || 'Kategori menu minuman Kopi Batin'}
                   </p>
-                  <span className="inline-block mt-2.5 px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-[11px] font-bold text-poci-brown">
+                  <span className="inline-block mt-2.5 px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-[11px] font-bold text-kopibatin-brown">
                     {cat.productCount || 0} Produk Aktif
                   </span>
                 </div>
@@ -609,7 +609,7 @@ export default function ProductsPage() {
                       setCategoryForm({ name: cat.name, description: cat.description || '' });
                       setCategoryModalOpen(true);
                     }}
-                    className="p-1.5 rounded-lg text-stone-500 hover:bg-white hover:text-poci-brown"
+                    className="p-1.5 rounded-lg text-stone-500 hover:bg-white hover:text-kopibatin-brown"
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
@@ -623,7 +623,7 @@ export default function ProductsPage() {
                           )
                         : setDeleteTarget({ type: 'category', item: cat })
                     }
-                    className="p-1.5 rounded-lg text-stone-400 hover:bg-white hover:text-poci-red"
+                    className="p-1.5 rounded-lg text-stone-400 hover:bg-white hover:text-kopibatin-red"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -653,7 +653,7 @@ export default function ProductsPage() {
               type="submit"
               form="product-form"
               disabled={savingProduct}
-              className="px-5 py-2.5 rounded-xl bg-poci-brown hover:bg-poci-brown-dark text-white text-xs font-extrabold shadow-sm disabled:opacity-60"
+              className="px-5 py-2.5 rounded-xl bg-kopibatin-brown hover:bg-kopibatin-brown-dark text-white text-xs font-extrabold shadow-sm disabled:opacity-60"
             >
               {savingProduct ? 'Menyimpan...' : 'Simpan Produk'}
             </button>
@@ -679,7 +679,7 @@ export default function ProductsPage() {
                 type="text"
                 value={productForm.sku}
                 onChange={(e) => setProductForm((f) => ({ ...f, sku: e.target.value }))}
-                placeholder="Contoh: POCI-011"
+                placeholder="Contoh: KB-011"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200"
               />
             </div>
@@ -751,10 +751,10 @@ export default function ProductsPage() {
             />
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-poci-cream/50 border border-stone-200/70 space-y-2.5">
+          <div className="p-3.5 rounded-2xl bg-kopibatin-cream/50 border border-stone-200/70 space-y-2.5">
             <div className="flex items-center justify-between">
               <label className="font-bold text-stone-700">Gambar Produk</label>
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-poci-brown font-bold cursor-pointer hover:bg-stone-50">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-kopibatin-brown font-bold cursor-pointer hover:bg-stone-50">
                 <Upload className="w-3.5 h-3.5" />
                 Unggah File Gambar
                 <input
@@ -768,7 +768,7 @@ export default function ProductsPage() {
               </label>
             </div>
             {imageFile && (
-              <p className="text-[11px] font-semibold text-poci-green">
+              <p className="text-[11px] font-semibold text-kopibatin-green">
                 File dipilih: {imageFile.name}
               </p>
             )}
@@ -783,7 +783,7 @@ export default function ProductsPage() {
                   }}
                   className={`shrink-0 p-1 rounded-xl border transition ${
                     !imageFile && productForm.imageUrl === svg.url
-                      ? 'border-poci-orange ring-2 ring-poci-orange/40 bg-white'
+                      ? 'border-kopibatin-orange ring-2 ring-kopibatin-orange/40 bg-white'
                       : 'border-transparent opacity-75 hover:opacity-100'
                   }`}
                 >
@@ -812,7 +812,7 @@ export default function ProductsPage() {
                     ],
                   }))
                 }
-                className="text-poci-orange-dark font-bold hover:underline"
+                className="text-kopibatin-orange-dark font-bold hover:underline"
               >
                 + Tambah Varian
               </button>
@@ -871,7 +871,7 @@ export default function ProductsPage() {
                         variants: f.variants.filter((_, i) => i !== idx),
                       }))
                     }
-                    className="text-stone-400 hover:text-poci-red"
+                    className="text-stone-400 hover:text-kopibatin-red"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -892,7 +892,7 @@ export default function ProductsPage() {
           <>
             <div className="mr-auto text-xs">
               <span className="text-stone-500">Estimasi Biaya Bahan Resep: </span>
-              <strong className="text-poci-brown">{formatRupiah(recipeEstimatedHpp)} / cup</strong>
+              <strong className="text-kopibatin-brown">{formatRupiah(recipeEstimatedHpp)} / cup</strong>
             </div>
             <button
               type="button"
@@ -905,7 +905,7 @@ export default function ProductsPage() {
               type="button"
               disabled={savingRecipe}
               onClick={handleSaveRecipes}
-              className="px-5 py-2.5 rounded-xl bg-poci-orange hover:bg-poci-orange-dark text-white text-xs font-extrabold shadow-sm"
+              className="px-5 py-2.5 rounded-xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white text-xs font-extrabold shadow-sm"
             >
               {savingRecipe ? 'Menyimpan...' : 'Simpan Resep'}
             </button>
@@ -928,7 +928,7 @@ export default function ProductsPage() {
                   },
                 ])
               }
-              className="px-3 py-1.5 rounded-xl bg-poci-cream text-poci-brown font-bold hover:bg-poci-cream-dark"
+              className="px-3 py-1.5 rounded-xl bg-kopibatin-cream text-kopibatin-brown font-bold hover:bg-kopibatin-cream-dark"
             >
               + Tambah Bahan Baku
             </button>
@@ -984,7 +984,7 @@ export default function ProductsPage() {
                   <button
                     type="button"
                     onClick={() => setRecipeRows((prev) => prev.filter((_, i) => i !== idx))}
-                    className="p-2 rounded-xl text-stone-400 hover:text-poci-red hover:bg-white"
+                    className="p-2 rounded-xl text-stone-400 hover:text-kopibatin-red hover:bg-white"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -1009,7 +1009,7 @@ export default function ProductsPage() {
               required
               value={categoryForm.name}
               onChange={(e) => setCategoryForm((f) => ({ ...f, name: e.target.value }))}
-              placeholder="Contoh: Fruit Tea Series"
+              placeholder="Contoh: Kopi Susu Series"
               className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200"
             />
           </div>
@@ -1033,7 +1033,7 @@ export default function ProductsPage() {
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-poci-brown text-white font-bold"
+              className="px-4 py-2 rounded-xl bg-kopibatin-brown text-white font-bold"
             >
               Simpan Kategori
             </button>

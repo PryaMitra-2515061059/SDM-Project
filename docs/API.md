@@ -1,4 +1,4 @@
-# DOKUMENTASI REST API — POCIPOS
+# DOKUMENTASI REST API — KOPI BATIN POS
 
 Base URL Default: `http://localhost:5000/api`  
 Autentikasi: Header `Authorization: Bearer <JWT_TOKEN>`

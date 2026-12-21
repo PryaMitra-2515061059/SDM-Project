@@ -14,7 +14,7 @@ export default function ReceiptModal({ open, onClose, transaction, settings, onN
 
   if (!open || !transaction) return null;
 
-  const bizName = settings?.businessName || 'ES TEH POCI NUSANTARA';
+  const bizName = settings?.businessName || 'KOPI BATIN';
   const outletName = settings?.outletName || 'Outlet Utama';
   const address = settings?.address || '';
   const phone = settings?.phone || '';
@@ -31,9 +31,9 @@ export default function ReceiptModal({ open, onClose, transaction, settings, onN
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-[2px] overflow-y-auto">
       <div className="bg-white w-full max-w-md rounded-3xl shadow-elevated border border-stone-100 overflow-hidden my-auto">
-        <div className="flex items-center justify-between px-6 py-4 bg-poci-cream/70 border-b border-stone-200/70">
+        <div className="flex items-center justify-between px-6 py-4 bg-kopibatin-cream/70 border-b border-stone-200/70">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-poci-green" />
+            <CheckCircle2 className="w-5 h-5 text-kopibatin-green" />
             <span className="font-bold text-sm text-stone-800">Struk Transaksi Penjualan</span>
           </div>
           <button
@@ -60,7 +60,7 @@ export default function ReceiptModal({ open, onClose, transaction, settings, onN
                       className="h-12 w-12 object-contain rounded-full"
                     />
                   ) : (
-                    <div className="w-11 h-11 rounded-full bg-poci-brown text-white flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-full bg-kopibatin-brown text-white flex items-center justify-center">
                       <CupSoda className="w-5 h-5" />
                     </div>
                   )}
@@ -92,7 +92,7 @@ export default function ReceiptModal({ open, onClose, transaction, settings, onN
                 </div>
               )}
               {transaction.status === 'CANCELLED' && (
-                <div className="text-center bg-poci-red-soft text-poci-red font-bold py-1 rounded mt-1">
+                <div className="text-center bg-kopibatin-red-soft text-kopibatin-red font-bold py-1 rounded mt-1">
                   *** DIBATALKAN ***
                 </div>
               )}
@@ -126,7 +126,7 @@ export default function ReceiptModal({ open, onClose, transaction, settings, onN
                 <span>{formatRupiah(transaction.subtotal)}</span>
               </div>
               {Number(transaction.discountAmount) > 0 && (
-                <div className="flex justify-between text-poci-green">
+                <div className="flex justify-between text-kopibatin-green">
                   <span>Diskon</span>
                   <span>-{formatRupiah(transaction.discountAmount)}</span>
                 </div>
@@ -161,7 +161,7 @@ export default function ReceiptModal({ open, onClose, transaction, settings, onN
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-poci-brown/25 text-poci-brown text-xs font-bold hover:bg-poci-cream transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-kopibatin-brown/25 text-kopibatin-brown text-xs font-bold hover:bg-kopibatin-cream transition"
           >
             <Printer className="w-4 h-4" />
             Cetak Struk
@@ -172,7 +172,7 @@ export default function ReceiptModal({ open, onClose, transaction, settings, onN
               onClose();
               if (onNewOrder) onNewOrder();
             }}
-            className="px-5 py-2.5 rounded-xl bg-poci-orange hover:bg-poci-orange-dark text-white text-xs font-bold shadow-sm transition"
+            className="px-5 py-2.5 rounded-xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white text-xs font-bold shadow-sm transition"
           >
             Selesai
           </button>

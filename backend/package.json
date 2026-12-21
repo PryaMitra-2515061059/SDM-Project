@@ -9,7 +9,8 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name init",
     "prisma:push": "prisma db push",
-    "seed": "node prisma/seed.js"
+    "seed": "node prisma/seed.js",
+    "rebrand": "node prisma/rebrandKopiBatin.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

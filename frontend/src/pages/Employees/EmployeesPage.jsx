@@ -29,9 +29,9 @@ const ROLE_BADGE_MAP = {
 
 const AVATAR_TONES = [
   'bg-indigo-600',
-  'bg-poci-brown',
-  'bg-poci-orange',
-  'bg-poci-green',
+  'bg-kopibatin-brown',
+  'bg-kopibatin-orange',
+  'bg-kopibatin-green',
   'bg-rose-600',
 ];
 
@@ -207,8 +207,8 @@ export default function EmployeesPage() {
               onClick={() => setTab('users')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
                 tab === 'users'
-                  ? 'bg-poci-brown text-white'
-                  : 'bg-poci-cream text-stone-600 hover:bg-poci-cream-dark'
+                  ? 'bg-kopibatin-brown text-white'
+                  : 'bg-kopibatin-cream text-stone-600 hover:bg-kopibatin-cream-dark'
               }`}
             >
               <Users className="w-3.5 h-3.5" />
@@ -220,8 +220,8 @@ export default function EmployeesPage() {
                 onClick={() => setTab('logs')}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
                   tab === 'logs'
-                    ? 'bg-poci-brown text-white'
-                    : 'bg-poci-cream text-stone-600 hover:bg-poci-cream-dark'
+                    ? 'bg-kopibatin-brown text-white'
+                    : 'bg-kopibatin-cream text-stone-600 hover:bg-kopibatin-cream-dark'
                 }`}
               >
                 <Activity className="w-3.5 h-3.5" />
@@ -242,7 +242,7 @@ export default function EmployeesPage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Cari nama, username, atau email..."
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-stone-50/70 text-xs focus:outline-none focus:bg-white focus:border-poci-orange"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-stone-50/70 text-xs focus:outline-none focus:bg-white focus:border-kopibatin-orange"
                   />
                 </div>
                 <select
@@ -262,7 +262,7 @@ export default function EmployeesPage() {
               <button
                 type="button"
                 onClick={openCreate}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-poci-orange hover:bg-poci-orange-dark text-white text-xs font-extrabold shadow-sm transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-kopibatin-orange hover:bg-kopibatin-orange-dark text-white text-xs font-extrabold shadow-sm transition"
               >
                 <Plus className="w-4 h-4" />
                 Add User
@@ -282,7 +282,7 @@ export default function EmployeesPage() {
                 </thead>
                 <tbody className="divide-y divide-stone-100">
                   {users.map((u, idx) => (
-                    <tr key={u.id} className="hover:bg-poci-cream/35 transition">
+                    <tr key={u.id} className="hover:bg-kopibatin-cream/35 transition">
                       <td className="py-3.5 pr-3">
                         <div className="flex items-center gap-3">
                           <div
@@ -308,12 +308,12 @@ export default function EmployeesPage() {
                       <td className="py-3.5 px-3">
                         <span
                           className={`inline-flex items-center gap-1.5 font-bold ${
-                            u.isActive ? 'text-poci-green' : 'text-stone-400'
+                            u.isActive ? 'text-kopibatin-green' : 'text-stone-400'
                           }`}
                         >
                           <span
                             className={`w-2 h-2 rounded-full ${
-                              u.isActive ? 'bg-poci-green' : 'bg-stone-300'
+                              u.isActive ? 'bg-kopibatin-green' : 'bg-stone-300'
                             }`}
                           />
                           {u.isActive ? 'active' : 'inactive'}
@@ -331,7 +331,7 @@ export default function EmployeesPage() {
                               type="button"
                               title="Edit Pengguna"
                               onClick={() => openEdit(u)}
-                              className="p-2 rounded-lg text-stone-500 hover:text-poci-brown hover:bg-stone-100"
+                              className="p-2 rounded-lg text-stone-500 hover:text-kopibatin-brown hover:bg-stone-100"
                             >
                               <Edit3 className="w-4 h-4" />
                             </button>
@@ -342,7 +342,7 @@ export default function EmployeesPage() {
                                 setResetUser(u);
                                 setNewPassword('');
                               }}
-                              className="p-2 rounded-lg text-stone-500 hover:text-poci-orange-dark hover:bg-poci-orange-soft"
+                              className="p-2 rounded-lg text-stone-500 hover:text-kopibatin-orange-dark hover:bg-kopibatin-orange-soft"
                             >
                               <KeyRound className="w-4 h-4" />
                             </button>
@@ -352,8 +352,8 @@ export default function EmployeesPage() {
                               onClick={() => handleToggleActive(u)}
                               className={`p-2 rounded-lg transition ${
                                 u.isActive
-                                  ? 'text-stone-400 hover:text-poci-red hover:bg-poci-red-soft'
-                                  : 'text-poci-green hover:bg-poci-green-soft'
+                                  ? 'text-stone-400 hover:text-kopibatin-red hover:bg-kopibatin-red-soft'
+                                  : 'text-kopibatin-green hover:bg-kopibatin-green-soft'
                               }`}
                             >
                               <Power className="w-4 h-4" />
@@ -383,7 +383,7 @@ export default function EmployeesPage() {
                 </thead>
                 <tbody className="divide-y divide-stone-100">
                   {logs.map((log) => (
-                    <tr key={log.id} className="hover:bg-poci-cream/30">
+                    <tr key={log.id} className="hover:bg-kopibatin-cream/30">
                       <td className="py-3 pr-3 text-stone-500 whitespace-nowrap">
                         {formatDate(log.createdAt, true)}
                       </td>
@@ -508,7 +508,7 @@ export default function EmployeesPage() {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-xl bg-poci-brown text-white font-extrabold"
+              className="px-5 py-2 rounded-xl bg-kopibatin-brown text-white font-extrabold"
             >
               {saving ? 'Menyimpan...' : 'Simpan Akun'}
             </button>
@@ -545,7 +545,7 @@ export default function EmployeesPage() {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-poci-orange text-white font-extrabold"
+              className="px-5 py-2 rounded-xl bg-kopibatin-orange text-white font-extrabold"
             >
               Simpan Password
             </button>
