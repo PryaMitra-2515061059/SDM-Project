@@ -13,6 +13,7 @@ async function createSaleTransaction({
   discountAmount = 0,
   notes = null,
   referenceNote = null,
+  sourceOnlineOrderId = null,
   ipAddress = null,
 }) {
   if (!Array.isArray(items) || items.length === 0) {
@@ -20,11 +21,16 @@ async function createSaleTransaction({
   }
 
   const normalizedMethod = String(paymentMethod || 'CASH').toUpperCase();
-  if (!['CASH', 'QRIS'].includes(normalizedMethod)) {
-    throw new AppError('Metode pembayaran tidak valid. Pilih Tunai atau QRIS.', 400);
+  if (!['CASH', 'QRIS', 'TRANSFER'].includes(normalizedMethod)) {
+    throw new AppError('Metode pembayaran tidak valid.', 400);
   }
 
   return prisma.$transaction(async (tx) => {
+    if (sourceOnlineOrderId) {
+      const linked = await tx.transaction.findUnique({ where: { sourceOnlineOrderId: Number(sourceOnlineOrderId) } });
+      if (linked) return linked;
+    }
+
     const pmRecord = await tx.paymentMethod.findUnique({
       where: { code: normalizedMethod },
     });
@@ -194,6 +200,7 @@ async function createSaleTransaction({
     const createdTransaction = await tx.transaction.create({
       data: {
         transactionNumber,
+        sourceOnlineOrderId: sourceOnlineOrderId ? Number(sourceOnlineOrderId) : null,
         userId: user.id,
         customerId: customerId ? Number(customerId) : null,
         subtotal,

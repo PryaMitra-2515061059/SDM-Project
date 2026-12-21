@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { Coffee, ArrowLeft } from 'lucide-react';
 
 const baseURL = import.meta.env.VITE_API_BASE_URL || '/api';
 export default function CustomerLoginPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [register, setRegister] = useState(false);
   const [form, setForm] = useState({ fullName:'', email:'', phone:'', password:'' });
   const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
@@ -16,7 +17,8 @@ export default function CustomerLoginPage() {
       const { data } = await axios.post(`${baseURL}/customer-auth/${register?'register':'login'}`, form);
       localStorage.setItem('kopibatin_customer_token', data.data.token);
       localStorage.setItem('kopibatin_customer', JSON.stringify(data.data.customer));
-      navigate('/customer-dashboard', { replace: true });
+      const next = searchParams.get('next');
+      navigate(next === 'checkout' ? '/checkout' : '/customer-dashboard', { replace: true });
     } catch (err) { setError(err.response?.data?.message || 'Tidak dapat memproses akun. Coba kembali.'); }
     finally { setBusy(false); }
   };
