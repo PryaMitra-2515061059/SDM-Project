@@ -9,18 +9,19 @@ const customerRoutes = require('./customerRoutes');
 const userRoutes = require('./userRoutes');
 const reportRoutes = require('./reportRoutes');
 const settingRoutes = require('./settingRoutes');
+const publicRoutes = require('./publicRoutes');
+const customerAuthRoutes = require('./customerAuthRoutes');
+const onlineOrderRoutes = require('./onlineOrderRoutes');
 
 const router = express.Router();
 
 router.get('/health', (_req, res) => {
-  res.json({
-    success: true,
-    service: 'KopiBatin POS REST API',
-    version: '1.1.0',
-    timestamp: new Date().toISOString(),
-  });
+  res.json({ success: true, service: 'KopiBatin POS REST API', version: '1.2.0', timestamp: new Date().toISOString() });
 });
 
+router.use('/public', publicRoutes);
+router.use('/customer-auth', customerAuthRoutes);
+router.use('/customer-orders', onlineOrderRoutes);
 router.use('/auth', authRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/products', productRoutes);

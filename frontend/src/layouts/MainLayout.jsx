@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   ShoppingBag,
+  ClipboardList,
   CupSoda,
   Boxes,
   ReceiptText,
@@ -99,6 +100,12 @@ const NAV_ITEMS = [
     label: 'Kasir & Pesanan',
     path: '/cashier',
     icon: ShoppingBag,
+    roles: ['OWNER', 'ADMIN', 'KASIR'],
+  },
+  {
+    label: 'Pesanan Online',
+    path: '/online-orders',
+    icon: ClipboardList,
     roles: ['OWNER', 'ADMIN', 'KASIR'],
   },
   {

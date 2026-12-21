@@ -60,3 +60,30 @@ Segera ubah password setelah login dan jangan gunakan akun demo untuk produksi.
 - Periksa isi `backend/prisma/seed.js` sebelum menjalankan seeder pada database produksi.
 - Upload file pada Vercel serverless filesystem tidak persisten; gunakan object storage untuk upload permanen.
 - File `.env` tidak boleh di-commit.
+
+
+## Customer Storefront (Tahap awal)
+- Katalog publik tersedia di `/store` dan menjadi halaman awal bagi pengunjung yang belum login.
+- Endpoint publik: `GET /api/public/menu`.
+- Katalog hanya mengirim data aman untuk pelanggan (nama, deskripsi, gambar, harga, kategori, dan varian aktif).
+- Keranjang sementara disimpan di browser (`localStorage`). Checkout masih meminta login dan akan disambungkan ke akun pelanggan serta pesanan online pada tahap berikutnya.
+
+
+
+## Pemesanan Online Pelanggan
+- `/store`: katalog publik.
+- `/customer-login`: registrasi dan login pelanggan.
+- `/checkout`: checkout pickup dan pilihan CASH, QRIS, atau TRANSFER.
+- `/my-orders`: riwayat pesanan pelanggan.
+- API publik: `GET /api/public/menu`, `GET /api/public/payment-methods`.
+- API pelanggan: `POST /api/customer-auth/register`, `POST /api/customer-auth/login`, `GET /api/customer-auth/me`, `POST /api/customer-orders`, `GET /api/customer-orders/mine`.
+- API petugas: `GET /api/customer-orders/admin/all`, `PATCH /api/customer-orders/admin/:id` (OWNER/ADMIN/KASIR).
+- Pesanan online disimpan di tabel `online_orders` dan `online_order_items`, terpisah dari transaksi POS.
+- Status pembayaran non-tunai harus diverifikasi petugas secara manual. Tidak ada integrasi payment gateway pada implementasi ini.
+
+### Pembaruan database
+Jalankan dari folder `backend`:
+1. `npx prisma format`
+2. `npx prisma db push`
+3. `npx prisma generate`
+Jangan jalankan seed ulang pada database produksi yang sudah berisi data tanpa membuat backup terlebih dahulu.

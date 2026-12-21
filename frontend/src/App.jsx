@@ -17,6 +17,11 @@ const CustomersPage = lazy(pageLoaders.Customers);
 const EmployeesPage = lazy(pageLoaders.Employees);
 const ReportsPage = lazy(pageLoaders.Reports);
 const SettingsPage = lazy(pageLoaders.Settings);
+const StorePage = lazy(() => import('./pages/Store/StorePage'));
+const CustomerLoginPage = lazy(() => import('./pages/Store/CustomerLoginPage'));
+const CheckoutPage = lazy(() => import('./pages/Store/CheckoutPage'));
+const CustomerDashboardPage = lazy(() => import('./pages/Store/CustomerDashboardPage'));
+const OnlineOrdersPage = lazy(() => import('./pages/Orders/OnlineOrdersPage'));
 
 function FullScreenLoader() {
   return (
@@ -62,7 +67,7 @@ function PublicLoginRoute() {
 
 function RootRedirect() {
   const { user } = useAuth();
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/store" replace />;
   return <Navigate to={getDefaultRouteForRole(user.role)} replace />;
 }
 
@@ -74,6 +79,11 @@ export default function App() {
           <Suspense fallback={<FullScreenLoader />}>
           <Routes>
             <Route path="/login" element={<PublicLoginRoute />} />
+            <Route path="/store" element={<StorePage />} />
+            <Route path="/customer-login" element={<CustomerLoginPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/my-orders" element={<Navigate to="/customer-dashboard" replace />} />
+            <Route path="/customer-dashboard" element={<CustomerDashboardPage />} />
 
             <Route
               element={
@@ -87,6 +97,14 @@ export default function App() {
                 element={
                   <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
                     <DashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/online-orders"
+                element={
+                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN', 'KASIR']}>
+                    <OnlineOrdersPage />
                   </ProtectedRoute>
                 }
               />
